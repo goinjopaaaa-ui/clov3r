@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="Clever.View.Controls.HelpPanel" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:Clever.View.Controls" xmlns:helps="clr-namespace:Clever.View.Controls.Helps" xmlns:panel="clr-namespace:Clever.View.Panels">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="RoundedTabItemH" TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
+        <Setter Property="Foreground" Value="{DynamicResource th_text}" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type TabItem}">
+              <Border Name="Border" BorderThickness="0,0,0,0" Margin="0" BorderBrush="{DynamicResource tc_brk_st}">
+                <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" ContentSource="Header" Margin="2,2" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="TabItem.IsSelected" Value="True">
+                  <Setter TargetName="Border" Property="Border.Background" Value="{DynamicResource tc_brk_st}" />
+                  <Setter TargetName="Border" Property="Border.BorderBrush" Value="{DynamicResource tc_brk_st}" />
+                </Trigger>
+                <Trigger Property="TabItem.IsSelected" Value="False">
+                  <Setter TargetName="Border" Property="Border.Background" Value="{DynamicResource tc_brk_sf}" />
+                  <Setter TargetName="Border" Property="Border.BorderBrush" Value="{DynamicResource tc_brk_sf}" />
+                </Trigger>
+                <MultiTrigger>
+                  <MultiTrigger.Conditions>
+                    <Condition Property="UIElement.IsMouseOver" Value="True" />
+                    <Condition Property="TabItem.IsSelected" Value="False" />
+                  </MultiTrigger.Conditions>
+                  <MultiTrigger.Setters>
+                    <Setter TargetName="Border" Property="Border.Background" Value="{DynamicResource tc_brk_mot_sf}" />
+                  </MultiTrigger.Setters>
+                </MultiTrigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Name="TabGrid" SizeChanged="Grid_SizeChanged">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition />
+      <ColumnDefinition Width="2" />
+      <ColumnDefinition />
+      <ColumnDefinition Width="2" />
+      <ColumnDefinition />
+      <ColumnDefinition Width="2" />
+      <ColumnDefinition />
+    </Grid.ColumnDefinitions>
+    <Grid Name="TabGrid_1" Column="0" />
+    <Grid Name="TabGrid_2" Column="2" />
+    <Grid Name="TabGrid_3" Column="4" />
+    <Grid Name="TabGrid_4" Column="6" />
+    <TabControl Name="TcHelps" BorderBrush="{DynamicResource tc_brk_st}" BorderThickness="1" Background="{DynamicResource tc_brk_st}" Grid.Column="0" Grid.ColumnSpan="7" SelectionChanged="TabControl_SelectionChanged">
+      <TabItem Name="TiBrick" Style="{StaticResource RoundedTabItemH}" Margin="-4,0,0,0" Height="26" FontFamily="Calibri" FontSize="14" VerticalAlignment="Bottom" Header="{Binding Path=GetLocalization[Brick]}" Width="{Binding ActualWidth, ElementName=TabGrid_1}">
+        <helps:EV3Brick Margin="0,0,-1,0" />
+      </TabItem>
+      <TabItem Name="TiHelp" Style="{StaticResource RoundedTabItemH}" Margin="0,0,0,0" Height="26" FontFamily="Calibri" FontSize="14" VerticalAlignment="Bottom" Header="{Binding Path=GetLocalization[Help]}" Width="{Binding ActualWidth, ElementName=TabGrid_2}">
+        <panel:HelperPanel Margin="0" />
+      </TabItem>
+      <TabItem Name="TiView" Style="{StaticResource RoundedTabItemH}" Margin="2,0,-2,0" Height="26" FontFamily="Calibri" FontSize="14" VerticalAlignment="Bottom" Header="{Binding Path=GetLocalization[View]}" Width="{Binding ActualWidth, ElementName=TabGrid_3}">
+        <helps:View />
+      </TabItem>
+      <TabItem Name="TiMedia" Style="{StaticResource RoundedTabItemH}" Margin="4,0,-4,0" Height="26" FontFamily="Calibri" FontSize="14" VerticalAlignment="Bottom" BorderThickness="0" BorderBrush="#00000000" Header="{Binding Path=GetLocalization[Media]}" Width="{Binding ActualWidth, ElementName=TabGrid_4}">
+        <panel:MediaPanel />
+      </TabItem>
+    </TabControl>
+  </Grid>
+</UserControl>

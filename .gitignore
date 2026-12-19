@@ -1,0 +1,10 @@
+# Build artifacts
+src/bin/
+src/obj/
+src/runtime/runtime.zip
+tools/Clov3r Registry.exe
+
+# IDE / user files
+.vs/
+*.user
+*.suo

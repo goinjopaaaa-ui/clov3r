@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="Clever.View.Controls.Menu.TextEditorMenu" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:Clever.View.Controls.Menu">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="xGrid" TargetType="{x:Type Grid}">
+        <Style.Triggers>
+          <Trigger Property="UIElement.IsMouseOver" Value="True">
+            <Setter Property="Background" Value="{DynamicResource pnl_bgd_mot}" />
+          </Trigger>
+          <Trigger Property="UIElement.IsMouseOver" Value="False">
+            <Setter Property="Background" Value="{DynamicResource pnl_bgd_mof}" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource pnl_bgd_mof}">
+    <StackPanel>
+      <Grid Style="{DynamicResource xGrid}" Width="{StaticResource te_menu_width}" Height="{StaticResource te_menu_height_one}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{StaticResource te_menu_c0_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c1_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c2_width}" />
+        </Grid.ColumnDefinitions>
+        <Label Grid.Column="1" Height="{StaticResource te_menu_height_one}" Width="{StaticResource te_menu_label_width}">
+          <Hyperlink TextDecorations="None" Command="{Binding Path=EditUndoCommand}">
+            <TextBlock VerticalAlignment="Center" Width="{StaticResource te_menu_text_width}" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" Text="{Binding Path=GetLocalization[tUndo]}" />
+          </Hyperlink>
+        </Label>
+        <TextBlock Text="Ctrl+Z" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="2" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" />
+      </Grid>
+      <Grid Style="{DynamicResource xGrid}" Width="{StaticResource te_menu_width}" Height="{StaticResource te_menu_height_one}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{StaticResource te_menu_c0_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c1_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c2_width}" />
+        </Grid.ColumnDefinitions>
+        <Label Grid.Column="1" Height="{StaticResource te_menu_height_one}" Width="{StaticResource te_menu_label_width}">
+          <Hyperlink TextDecorations="None" Command="{Binding Path=EditRedoCommand}">
+            <TextBlock VerticalAlignment="Center" Width="{StaticResource te_menu_text_width}" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" Text="{Binding Path=GetLocalization[tRedo]}" />
+          </Hyperlink>
+        </Label>
+        <TextBlock Text="Ctrl+Y" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="2" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" />
+      </Grid>
+      <Separator />
+      <Grid Style="{DynamicResource xGrid}" Width="{StaticResource te_menu_width}" Height="{StaticResource te_menu_height_one}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{StaticResource te_menu_c0_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c1_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c2_width}" />
+        </Grid.ColumnDefinitions>
+        <Label Grid.Column="1" Height="{StaticResource te_menu_height_one}" Width="{StaticResource te_menu_label_width}">
+          <Hyperlink TextDecorations="None" Command="{Binding Path=EditCopyCommand}">
+            <TextBlock VerticalAlignment="Center" Width="{StaticResource te_menu_text_width}" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" Text="{Binding Path=GetLocalization[tCopy]}" />
+          </Hyperlink>
+        </Label>
+        <TextBlock Text="Ctrl+C" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="2" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" />
+      </Grid>
+      <Grid Style="{DynamicResource xGrid}" Width="{StaticResource te_menu_width}" Height="{StaticResource te_menu_height_one}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{StaticResource te_menu_c0_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c1_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c2_width}" />
+        </Grid.ColumnDefinitions>
+        <Label Grid.Column="1" Height="{StaticResource te_menu_height_one}" Width="{StaticResource te_menu_label_width}">
+          <Hyperlink TextDecorations="None" Command="{Binding Path=EditCutCommand}">
+            <TextBlock VerticalAlignment="Center" Width="{StaticResource te_menu_text_width}" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" Text="{Binding Path=GetLocalization[tCut]}" />
+          </Hyperlink>
+        </Label>
+        <TextBlock Text="Ctrl+X" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="2" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" />
+      </Grid>
+      <Grid Style="{DynamicResource xGrid}" Width="{StaticResource te_menu_width}" Height="{StaticResource te_menu_height_one}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{StaticResource te_menu_c0_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c1_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c2_width}" />
+        </Grid.ColumnDefinitions>
+        <Label Grid.Column="1" Height="{StaticResource te_menu_height_one}" Width="{StaticResource te_menu_label_width}">
+          <Hyperlink TextDecorations="None" Command="{Binding Path=EditPasteCommand}">
+            <TextBlock VerticalAlignment="Center" Width="{StaticResource te_menu_text_width}" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" Text="{Binding Path=GetLocalization[tPaste]}" />
+          </Hyperlink>
+        </Label>
+        <TextBlock Text="Ctrl+V" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="2" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" />
+      </Grid>
+      <Separator />
+      <Grid Style="{DynamicResource xGrid}" Width="{StaticResource te_menu_width}" Height="{StaticResource te_menu_height_one}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{StaticResource te_menu_c0_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c1_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c2_width}" />
+        </Grid.ColumnDefinitions>
+        <Label Grid.Column="1" Height="{StaticResource te_menu_height_one}" Width="{StaticResource te_menu_label_width}">
+          <Hyperlink TextDecorations="None" Command="{Binding Path=EditSelectAllCommand}">
+            <TextBlock VerticalAlignment="Center" Width="{StaticResource te_menu_text_width}" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" Text="{Binding Path=GetLocalization[tSelectAll]}" />
+          </Hyperlink>
+        </Label>
+        <TextBlock Text="Ctrl+A" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="2" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" />
+      </Grid>
+      <Separator />
+      <Grid Style="{DynamicResource xGrid}" Width="{StaticResource te_menu_width}" Height="{StaticResource te_menu_height_one}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{StaticResource te_menu_c0_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c1_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c2_width}" />
+        </Grid.ColumnDefinitions>
+        <Label Grid.Column="1" Height="{StaticResource te_menu_height_one}" Width="{StaticResource te_menu_label_width}">
+          <Hyperlink TextDecorations="None" Command="{Binding Path=EditCommentCommand}">
+            <TextBlock VerticalAlignment="Center" Width="{StaticResource te_menu_text_width}" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" Text="{Binding Path=GetLocalization[tComment]}" />
+          </Hyperlink>
+        </Label>
+        <TextBlock Text="Ctrl+Q" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="2" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" />
+      </Grid>
+      <Grid Style="{DynamicResource xGrid}" Width="{StaticResource te_menu_width}" Height="{StaticResource te_menu_height_one}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{StaticResource te_menu_c0_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c1_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c2_width}" />
+        </Grid.ColumnDefinitions>
+        <Label Grid.Column="1" Height="{StaticResource te_menu_height_one}" Width="{StaticResource te_menu_label_width}">
+          <Hyperlink TextDecorations="None" Command="{Binding Path=EditUnCommentCommand}">
+            <TextBlock VerticalAlignment="Center" Width="{StaticResource te_menu_text_width}" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" Text="{Binding Path=GetLocalization[tUnComment]}" />
+          </Hyperlink>
+        </Label>
+        <TextBlock Text="Ctrl+W" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="2" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" />
+      </Grid>
+      <Separator />
+      <Grid Style="{DynamicResource xGrid}" Width="{StaticResource te_menu_width}" Height="{StaticResource te_menu_height_one}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{StaticResource te_menu_c0_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c1_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c2_width}" />
+        </Grid.ColumnDefinitions>
+        <Label Grid.Column="1" Height="{StaticResource te_menu_height_one}" Width="{StaticResource te_menu_label_width}">
+          <Hyperlink TextDecorations="None" Command="{Binding Path=EditFoldAllCommand}">
+            <TextBlock VerticalAlignment="Center" Width="{StaticResource te_menu_text_width}" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" Text="{Binding Path=GetLocalization[tFoldAll]}" />
+          </Hyperlink>
+        </Label>
+        <TextBlock Text="Ctrl+Shift+G" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="2" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" />
+      </Grid>
+      <Grid Style="{DynamicResource xGrid}" Width="{StaticResource te_menu_width}" Height="{StaticResource te_menu_height_one}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{StaticResource te_menu_c0_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c1_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c2_width}" />
+        </Grid.ColumnDefinitions>
+        <Label Grid.Column="1" Height="{StaticResource te_menu_height_one}" Width="{StaticResource te_menu_label_width}">
+          <Hyperlink TextDecorations="None" Command="{Binding Path=EditUnFoldAllCommand}">
+            <TextBlock VerticalAlignment="Center" Width="{StaticResource te_menu_text_width}" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" Text="{Binding Path=GetLocalization[tUnFoldAll]}" />
+          </Hyperlink>
+        </Label>
+        <TextBlock Text="Ctrl+Shift+G" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="2" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" />
+      </Grid>
+      <Grid Style="{DynamicResource xGrid}" Width="{StaticResource te_menu_width}" Height="{StaticResource te_menu_height_one}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{StaticResource te_menu_c0_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c1_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c2_width}" />
+        </Grid.ColumnDefinitions>
+        <Label Grid.Column="1" Height="{StaticResource te_menu_height_one}" Width="{StaticResource te_menu_label_width}">
+          <Hyperlink TextDecorations="None" Command="{Binding Path=EditFoldFuncCommand}">
+            <TextBlock VerticalAlignment="Center" Width="{StaticResource te_menu_text_width}" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" Text="{Binding Path=GetLocalization[tFoldFunc]}" />
+          </Hyperlink>
+        </Label>
+        <TextBlock Text="Ctrl+D" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="2" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" />
+      </Grid>
+      <Grid Style="{DynamicResource xGrid}" Width="{StaticResource te_menu_width}" Height="{StaticResource te_menu_height_one}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{StaticResource te_menu_c0_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c1_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c2_width}" />
+        </Grid.ColumnDefinitions>
+        <Label Grid.Column="1" Height="{StaticResource te_menu_height_one}" Width="{StaticResource te_menu_label_width}">
+          <Hyperlink TextDecorations="None" Command="{Binding Path=EditUnFoldFuncCommand}">
+            <TextBlock VerticalAlignment="Center" Width="{StaticResource te_menu_text_width}" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" Text="{Binding Path=GetLocalization[tUnFoldFunc]}" />
+          </Hyperlink>
+        </Label>
+        <TextBlock Text="Ctrl+D" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="2" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" />
+      </Grid>
+      <Separator />
+      <Grid Style="{DynamicResource xGrid}" Width="{StaticResource te_menu_width}" Height="{StaticResource te_menu_height_one}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{StaticResource te_menu_c0_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c1_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c2_width}" />
+        </Grid.ColumnDefinitions>
+        <Label Grid.Column="1" Height="{StaticResource te_menu_height_one}" Width="{StaticResource te_menu_label_width}">
+          <Hyperlink TextDecorations="None" Command="{Binding Path=EditFormatCommand}">
+            <TextBlock VerticalAlignment="Center" Width="{StaticResource te_menu_text_width}" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" Text="{Binding Path=GetLocalization[tFormat]}" />
+          </Hyperlink>
+        </Label>
+        <TextBlock Text="Ctrl+F" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="2" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" />
+      </Grid>
+      <Separator />
+      <Grid Style="{DynamicResource xGrid}" Width="{StaticResource te_menu_width}" Height="{StaticResource te_menu_height_one}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{StaticResource te_menu_c0_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c1_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c2_width}" />
+        </Grid.ColumnDefinitions>
+        <Label Grid.Column="1" Height="{StaticResource te_menu_height_one}" Width="{StaticResource te_menu_label_width}">
+          <Hyperlink TextDecorations="None" Command="{Binding Path=EditGotoLineCommand}">
+            <TextBlock Name="gotoLineText" VerticalAlignment="Center" Width="{StaticResource te_menu_text_width}" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" />
+          </Hyperlink>
+        </Label>
+        <TextBlock Text="Ctrl+G" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="2" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" />
+      </Grid>
+      <Grid Style="{DynamicResource xGrid}" Width="{StaticResource te_menu_width}" Height="{StaticResource te_menu_height_one}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="{StaticResource te_menu_c0_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c1_width}" />
+          <ColumnDefinition Width="{StaticResource te_menu_c2_width}" />
+        </Grid.ColumnDefinitions>
+        <Label Grid.Column="1" Height="{StaticResource te_menu_height_one}" Width="{StaticResource te_menu_label_width}">
+          <Hyperlink TextDecorations="None" Command="{Binding Path=EditAskAiCommand}">
+            <TextBlock Name="askAiText" VerticalAlignment="Center" Width="{StaticResource te_menu_text_width}" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" />
+          </Hyperlink>
+        </Label>
+        <TextBlock Text="Ctrl+I" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="2" FontFamily="{StaticResource te_menu_fontfamily}" FontSize="{StaticResource te_menu_fontsize}" Foreground="{StaticResource te_menu_foreground}" />
+      </Grid>
+    </StackPanel>
+    <Border Margin="0" BorderThickness="1" BorderBrush="{DynamicResource pnl_bgd_mot}" />
+  </Grid>
+</UserControl>

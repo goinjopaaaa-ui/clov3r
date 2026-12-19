@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="Clever.View.Dialogs.RecoveryWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" Width="560" SizeToContent="Height" ShowInTaskbar="False" WindowStyle="SingleBorderWindow">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="dlg_button" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" BorderThickness="1" CornerRadius="3" BorderBrush="{DynamicResource dialog_but_border}">
+                <ContentPresenter RecognizesAccessKey="True" Margin="{TemplateBinding Control.Padding}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="{DynamicResource dialog_but_mot}" />
+                </Trigger>
+                <Trigger Property="UIElement.IsMouseOver" Value="False">
+                  <Setter TargetName="border" Property="Border.Background" Value="{DynamicResource dialog_but_mof}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="border" Property="Border.Background" Value="{DynamicResource dialog_but_clc}" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" Value="0.45" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="dlg_accent" TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type Button}">
+              <Border Name="border" BorderThickness="1" CornerRadius="3" Background="{DynamicResource ai_accent}" BorderBrush="{DynamicResource ai_accent_border}">
+                <ContentPresenter RecognizesAccessKey="True" Margin="{TemplateBinding Control.Padding}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="UIElement.IsMouseOver" Value="True">
+                  <Setter TargetName="border" Property="Background" Value="{DynamicResource ai_accent_hover}" />
+                  <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource ai_accent_hover_border}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="border" Property="Background" Value="{DynamicResource ai_accent_pressed}" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" Value="0.45" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="RecoveryCheck" TargetType="{x:Type CheckBox}">
+        <Setter Property="Foreground" Value="{DynamicResource th_text}" />
+        <Setter Property="FontFamily" Value="Calibri" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type CheckBox}">
+              <StackPanel Orientation="Horizontal" Background="Transparent">
+                <Border Name="box" Width="17" Height="17" CornerRadius="3" Background="{DynamicResource th_textbox_bg}" BorderBrush="{DynamicResource th_border}" BorderThickness="1" VerticalAlignment="Top" Margin="0,1,0,0">
+                  <TextBlock Name="mark" Text="✓" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource ai_mark}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+                </Border>
+                <ContentPresenter Margin="9,0,0,0" VerticalAlignment="Center" />
+              </StackPanel>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                  <Setter TargetName="box" Property="Background" Value="{DynamicResource ai_accent}" />
+                  <Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource ai_accent_border}" />
+                  <Setter TargetName="mark" Property="Visibility" Value="Visible" />
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource ai_accent_border}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Border Background="{DynamicResource about_bgd}" BorderBrush="{DynamicResource th_border}" BorderThickness="1">
+    <StackPanel Margin="18,16">
+      <TextBlock Name="titleText" FontFamily="Calibri" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource th_text}" Margin="0,0,0,6" />
+      <TextBlock Name="hintText" FontFamily="Calibri" FontSize="12.5" Foreground="{DynamicResource ai_sub}" TextWrapping="Wrap" LineHeight="17" />
+      <ScrollViewer MaxHeight="260" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,12,0,0">
+        <StackPanel Name="draftPanel" />
+      </ScrollViewer>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+        <Button Name="restoreButton" Style="{StaticResource dlg_accent}" MinWidth="170" Height="28" Margin="0,0,8,0" Click="RestoreButton_Click" IsDefault="True" Padding="10,0">
+          <TextBlock Name="restoreText" FontFamily="Calibri" FontSize="12.5" Foreground="{DynamicResource ai_accent_fg}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Button>
+        <Button Name="deleteButton" Style="{StaticResource dlg_button}" MinWidth="110" Height="28" Margin="0,0,8,0" Click="DeleteButton_Click" Padding="10,0">
+          <TextBlock Name="deleteText" FontFamily="Calibri" FontSize="12.5" Foreground="{DynamicResource th_text}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Button>
+        <Button Name="laterButton" Style="{StaticResource dlg_button}" MinWidth="86" Height="28" Click="LaterButton_Click" IsCancel="True" Padding="10,0">
+          <TextBlock Name="laterText" FontFamily="Calibri" FontSize="12.5" Foreground="{DynamicResource th_text}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Button>
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Window>

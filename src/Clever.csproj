@@ -1,0 +1,326 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <AssemblyName>Clov3r</AssemblyName>
+    <Product>Clov3r</Product>
+    <AssemblyTitle>Clov3r</AssemblyTitle>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>True</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <RootNamespace></RootNamespace>
+    <Prefer32Bit>false</Prefer32Bit>
+    <NoWarn>$(NoWarn);CS0618;CS0169;CS0414;CS0649;CS0067</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Interpreter"><HintPath>libs\Interpreter.dll</HintPath></Reference>
+    <Reference Include="ScintillaNET"><HintPath>libs\ScintillaNET.dll</HintPath></Reference>
+    <Reference Include="PresentationFramework.Aero2" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="runtime\runtime.zip" LogicalName="Clov3r.runtime.zip" />
+    <EmbeddedResource Include="libs\Interpreter.dll" LogicalName="Clov3r.Interpreter.dll" />
+    <EmbeddedResource Include="libs\ScintillaNET.dll" LogicalName="Clov3r.ScintillaNET.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="resources\media\wav\black.wav" LogicalName="resources/media/wav/black.wav" />
+    <Resource Include="resources\media\png\thumbs-20down.png" LogicalName="resources/media/png/thumbs%20down.png" />
+    <Resource Include="resources\media\wav\boo.wav" LogicalName="resources/media/wav/boo.wav" />
+    <Resource Include="resources\media\wav\dog-20sniff.wav" LogicalName="resources/media/wav/dog%20sniff.wav" />
+    <Resource Include="resources\intellisense\intellisensekeyword.png" LogicalName="resources/intellisense/intellisensekeyword.png" />
+    <Resource Include="resources\media\png\decline-201.png" LogicalName="resources/media/png/decline%201.png" />
+    <Resource Include="resources\media\png\decline-202.png" LogicalName="resources/media/png/decline%202.png" />
+    <Resource Include="resources\media\wav\down.wav" LogicalName="resources/media/wav/down.wav" />
+    <Resource Include="resources\media\wav\analyze.wav" LogicalName="resources/media/wav/analyze.wav" />
+    <Resource Include="resources\media\wav\bravo.wav" LogicalName="resources/media/wav/bravo.wav" />
+    <Resource Include="resources\media\png\light-20on.png" LogicalName="resources/media/png/light%20on.png" />
+    <Resource Include="resources\media\png\crazy-202.png" LogicalName="resources/media/png/crazy%202.png" />
+    <Resource Include="resources\media\png\crazy-201.png" LogicalName="resources/media/png/crazy%201.png" />
+    <Resource Include="resources\media\png\tired-20right.png" LogicalName="resources/media/png/tired%20right.png" />
+    <Resource Include="view\controls\intellisense\image\object.png" LogicalName="view/controls/intellisense/image/object.png" />
+    <Resource Include="resources\media\wav\backing-20alert.wav" LogicalName="resources/media/wav/backing%20alert.wav" />
+    <Resource Include="resources\media\png\down.png" LogicalName="resources/media/png/down.png" />
+    <Resource Include="resources\media\png\box.png" LogicalName="resources/media/png/box.png" />
+    <Resource Include="resources\media\wav\air-20release.wav" LogicalName="resources/media/wav/air%20release.wav" />
+    <Resource Include="resources\media\png\heart-20small.png" LogicalName="resources/media/png/heart%20small.png" />
+    <Resource Include="resources\media\png\black-20eye.png" LogicalName="resources/media/png/black%20eye.png" />
+    <Resource Include="resources\media\png\mouth-201-20shut.png" LogicalName="resources/media/png/mouth%201%20shut.png" />
+    <Resource Include="resources\media\png\forward.png" LogicalName="resources/media/png/forward.png" />
+    <Resource Include="resources\media\png\big-20smile.png" LogicalName="resources/media/png/big%20smile.png" />
+    <Resource Include="resources\media\wav\eight.wav" LogicalName="resources/media/wav/eight.wav" />
+    <Resource Include="resources\media\wav\dog-20bark-201.wav" LogicalName="resources/media/wav/dog%20bark%201.wav" />
+    <Resource Include="resources\media\wav\drop-20load.wav" LogicalName="resources/media/wav/drop%20load.wav" />
+    <Resource Include="resources\media\wav\dog-20bark-202.wav" LogicalName="resources/media/wav/dog%20bark%202.wav" />
+    <Resource Include="resources\media\png\lightning.png" LogicalName="resources/media/png/lightning.png" />
+    <Resource Include="resources\media\wav\walk.wav" LogicalName="resources/media/wav/walk.wav" />
+    <Resource Include="resources\media\png\water-20level-200.png" LogicalName="resources/media/png/water%20level%200.png" />
+    <Resource Include="resources\media\png\water-20level-201.png" LogicalName="resources/media/png/water%20level%201.png" />
+    <Resource Include="resources\media\png\water-20level-202.png" LogicalName="resources/media/png/water%20level%202.png" />
+    <Resource Include="resources\media\png\water-20level-203.png" LogicalName="resources/media/png/water%20level%203.png" />
+    <Resource Include="resources\media\wav\red.wav" LogicalName="resources/media/wav/red.wav" />
+    <Resource Include="resources\media\wav\hello.wav" LogicalName="resources/media/wav/hello.wav" />
+    <Resource Include="resources\media\wav\one.wav" LogicalName="resources/media/wav/one.wav" />
+    <Resource Include="resources\intellisense\intellisenselabel.png" LogicalName="resources/intellisense/intellisenselabel.png" />
+    <Resource Include="resources\images\sound.png" LogicalName="resources/images/sound.png" />
+    <Resource Include="resources\media\wav\white.wav" LogicalName="resources/media/wav/white.wav" />
+    <Resource Include="resources\media\wav\turn.wav" LogicalName="resources/media/wav/turn.wav" />
+    <Resource Include="resources\media\wav\boing.wav" LogicalName="resources/media/wav/boing.wav" />
+    <Resource Include="resources\media\wav\cheering.wav" LogicalName="resources/media/wav/cheering.wav" />
+    <Resource Include="resources\media\png\decline.png" LogicalName="resources/media/png/decline.png" />
+    <Resource Include="resources\media\png\boom.png" LogicalName="resources/media/png/boom.png" />
+    <Resource Include="resources\images\folder_close.png" LogicalName="resources/images/folder_close.png" />
+    <Resource Include="resources\media\png\medium-20motor.png" LogicalName="resources/media/png/medium%20motor.png" />
+    <Resource Include="resources\media\wav\fanfare.wav" LogicalName="resources/media/wav/fanfare.wav" />
+    <Resource Include="resources\media\wav\okay.wav" LogicalName="resources/media/wav/okay.wav" />
+    <Resource Include="resources\media\png\mouth-202-20shut.png" LogicalName="resources/media/png/mouth%202%20shut.png" />
+    <Resource Include="resources\media\wav\magic-20wand.wav" LogicalName="resources/media/wav/magic%20wand.wav" />
+    <Resource Include="resources\media\wav\snake-20rattle.wav" LogicalName="resources/media/wav/snake%20rattle.wav" />
+    <Resource Include="resources\media\png\slider-208.png" LogicalName="resources/media/png/slider%208.png" />
+    <Resource Include="resources\media\png\slider-204.png" LogicalName="resources/media/png/slider%204.png" />
+    <Resource Include="resources\media\png\slider-206.png" LogicalName="resources/media/png/slider%206.png" />
+    <Resource Include="resources\media\png\slider-205.png" LogicalName="resources/media/png/slider%205.png" />
+    <Resource Include="resources\media\png\slider-200.png" LogicalName="resources/media/png/slider%200.png" />
+    <Resource Include="resources\media\png\slider-207.png" LogicalName="resources/media/png/slider%207.png" />
+    <Resource Include="resources\media\png\slider-202.png" LogicalName="resources/media/png/slider%202.png" />
+    <Resource Include="resources\media\png\slider-201.png" LogicalName="resources/media/png/slider%201.png" />
+    <Resource Include="resources\media\png\slider-203.png" LogicalName="resources/media/png/slider%203.png" />
+    <Resource Include="resources\media\png\accept-201.png" LogicalName="resources/media/png/accept%201.png" />
+    <Resource Include="resources\media\png\accept-202.png" LogicalName="resources/media/png/accept%202.png" />
+    <Resource Include="resources\media\wav\morning.wav" LogicalName="resources/media/wav/morning.wav" />
+    <Resource Include="resources\media\wav\dog-20whine.wav" LogicalName="resources/media/wav/dog%20whine.wav" />
+    <Resource Include="resources\media\png\bomb.png" LogicalName="resources/media/png/bomb.png" />
+    <Resource Include="resources\media\wav\six.wav" LogicalName="resources/media/wav/six.wav" />
+    <Resource Include="resources\media\wav\t-rex-20roar.wav" LogicalName="resources/media/wav/t-rex%20roar.wav" />
+    <Resource Include="resources\media\wav\shouting.wav" LogicalName="resources/media/wav/shouting.wav" />
+    <Resource Include="resources\media\png\ir-20beacon.png" LogicalName="resources/media/png/ir%20beacon.png" />
+    <Resource Include="resources\media\wav\flashing.wav" LogicalName="resources/media/wav/flashing.wav" />
+    <Resource Include="resources\media\wav\ratchet.wav" LogicalName="resources/media/wav/ratchet.wav" />
+    <Resource Include="resources\media\wav\forward.wav" LogicalName="resources/media/wav/forward.wav" />
+    <Resource Include="resources\media\png\mouth-201-20open.png" LogicalName="resources/media/png/mouth%201%20open.png" />
+    <Resource Include="resources\media\wav\speed-20down.wav" LogicalName="resources/media/wav/speed%20down.wav" />
+    <Resource Include="view\controls\intellisense\image\property.png" LogicalName="view/controls/intellisense/image/property.png" />
+    <Resource Include="resources\media\wav\tick-20tack.wav" LogicalName="resources/media/wav/tick%20tack.wav" />
+    <Resource Include="resources\images\image.png" LogicalName="resources/images/image.png" />
+    <Resource Include="resources\media\png\ir-20sensor.png" LogicalName="resources/media/png/ir%20sensor.png" />
+    <Resource Include="resources\media\wav\yes.wav" LogicalName="resources/media/wav/yes.wav" />
+    <Resource Include="resources\media\wav\touch.wav" LogicalName="resources/media/wav/touch.wav" />
+    <Resource Include="resources\media\png\swearing.png" LogicalName="resources/media/png/swearing.png" />
+    <Resource Include="resources\media\png\bottom-20right.png" LogicalName="resources/media/png/bottom%20right.png" />
+    <Resource Include="resources\media\wav\game-20over.wav" LogicalName="resources/media/wav/game%20over.wav" />
+    <Resource Include="resources\media\png\talking.png" LogicalName="resources/media/png/talking.png" />
+    <Resource Include="brick\communication\resources\nativecode.txt" LogicalName="brick/communication/resources/nativecode.txt" />
+    <Resource Include="resources\media\wav\airbrake.wav" LogicalName="resources/media/wav/airbrake.wav" />
+    <Resource Include="resources\media\png\tired-20middle.png" LogicalName="resources/media/png/tired%20middle.png" />
+    <Resource Include="resources\media\png\night.png" LogicalName="resources/media/png/night.png" />
+    <Resource Include="resources\media\png\hurt.png" LogicalName="resources/media/png/hurt.png" />
+    <Resource Include="resources\media\wav\snoring.wav" LogicalName="resources/media/wav/snoring.wav" />
+    <Resource Include="resources\media\png\left.png" LogicalName="resources/media/png/left.png" />
+    <Resource Include="resources\media\png\mouth-202-20open.png" LogicalName="resources/media/png/mouth%202%20open.png" />
+    <Resource Include="resources\media\png\gyro-20sensor.png" LogicalName="resources/media/png/gyro%20sensor.png" />
+    <Resource Include="resources\media\png\lego.png" LogicalName="resources/media/png/lego.png" />
+    <Resource Include="resources\media\wav\click.wav" LogicalName="resources/media/wav/click.wav" />
+    <Resource Include="resources\media\wav\up.wav" LogicalName="resources/media/wav/up.wav" />
+    <Resource Include="resources\media\wav\activate.wav" LogicalName="resources/media/wav/activate.wav" />
+    <Resource Include="resources\media\png\dot-20full.png" LogicalName="resources/media/png/dot%20full.png" />
+    <Resource Include="resources\media\wav\kung-20fu.wav" LogicalName="resources/media/wav/kung%20fu.wav" />
+    <Resource Include="view\controls\intellisense\image\operators.png" LogicalName="view/controls/intellisense/image/operators.png" />
+    <Resource Include="resources\media\wav\download.wav" LogicalName="resources/media/wav/download.wav" />
+    <Resource Include="resources\media\wav\servo-204.wav" LogicalName="resources/media/wav/servo%204.wav" />
+    <Resource Include="resources\media\wav\servo-201.wav" LogicalName="resources/media/wav/servo%201.wav" />
+    <Resource Include="resources\media\wav\servo-203.wav" LogicalName="resources/media/wav/servo%203.wav" />
+    <Resource Include="resources\media\wav\servo-202.wav" LogicalName="resources/media/wav/servo%202.wav" />
+    <Resource Include="resources\media\wav\motor-20start.wav" LogicalName="resources/media/wav/motor%20start.wav" />
+    <Resource Include="resources\media\wav\crunching.wav" LogicalName="resources/media/wav/crunching.wav" />
+    <Resource Include="resources\media\wav\connect.wav" LogicalName="resources/media/wav/connect.wav" />
+    <Resource Include="resources\media\png\stop-201.png" LogicalName="resources/media/png/stop%201.png" />
+    <Resource Include="resources\media\png\neutral.png" LogicalName="resources/media/png/neutral.png" />
+    <Resource Include="resources\media\png\stop-202.png" LogicalName="resources/media/png/stop%202.png" />
+    <Resource Include="resources\media\png\no-20go.png" LogicalName="resources/media/png/no%20go.png" />
+    <Resource Include="resources\media\wav\ev3.wav" LogicalName="resources/media/wav/ev3.wav" />
+    <Resource Include="resources\intellisense\intellisenseevent.png" LogicalName="resources/intellisense/intellisenseevent.png" />
+    <Resource Include="resources\media\png\alert.png" LogicalName="resources/media/png/alert.png" />
+    <Resource Include="resources\media\png\ev3-20small.png" LogicalName="resources/media/png/ev3%20small.png" />
+    <Resource Include="resources\media\wav\ten.wav" LogicalName="resources/media/wav/ten.wav" />
+    <Resource Include="resources\media\wav\fantastic.wav" LogicalName="resources/media/wav/fantastic.wav" />
+    <Resource Include="resources\media\wav\smack.wav" LogicalName="resources/media/wav/smack.wav" />
+    <Resource Include="resources\splashscreen_nover.png" LogicalName="resources/splashscreen_nover.png" />
+    <Resource Include="resources\media\wav\motor-20stop.wav" LogicalName="resources/media/wav/motor%20stop.wav" />
+    <Resource Include="resources\media\wav\snake-20hiss.wav" LogicalName="resources/media/wav/snake%20hiss.wav" />
+    <Resource Include="resources\media\png\zzz.png" LogicalName="resources/media/png/zzz.png" />
+    <Resource Include="resources\media\png\temp-20sensor.png" LogicalName="resources/media/png/temp%20sensor.png" />
+    <Resource Include="resources\media\wav\go.wav" LogicalName="resources/media/wav/go.wav" />
+    <Resource Include="resources\media\png\dots-200.png" LogicalName="resources/media/png/dots%200.png" />
+    <Resource Include="resources\media\png\dots-201.png" LogicalName="resources/media/png/dots%201.png" />
+    <Resource Include="resources\media\png\dots-202.png" LogicalName="resources/media/png/dots%202.png" />
+    <Resource Include="resources\media\png\dots-203.png" LogicalName="resources/media/png/dots%203.png" />
+    <Resource Include="resources\intellisense\intellisenseobject.png" LogicalName="resources/intellisense/intellisenseobject.png" />
+    <Resource Include="resources\media\png\backward.png" LogicalName="resources/media/png/backward.png" />
+    <Resource Include="resources\media\png\forest.png" LogicalName="resources/media/png/forest.png" />
+    <Resource Include="resources\media\wav\searching.wav" LogicalName="resources/media/wav/searching.wav" />
+    <Resource Include="resources\media\wav\blue.wav" LogicalName="resources/media/wav/blue.wav" />
+    <Resource Include="resources\media\wav\seven.wav" LogicalName="resources/media/wav/seven.wav" />
+    <Resource Include="resources\media\wav\speed-20idle.wav" LogicalName="resources/media/wav/speed%20idle.wav" />
+    <Resource Include="resources\media\png\love.png" LogicalName="resources/media/png/love.png" />
+    <Resource Include="resources\media\wav\ready.wav" LogicalName="resources/media/wav/ready.wav" />
+    <Resource Include="resources\media\png\mindstorms.png" LogicalName="resources/media/png/mindstorms.png" />
+    <Resource Include="resources\media\wav\motor-20idle.wav" LogicalName="resources/media/wav/motor%20idle.wav" />
+    <Resource Include="resources\media\wav\power-20down.wav" LogicalName="resources/media/wav/power%20down.wav" />
+    <Resource Include="resources\media\png\tear.png" LogicalName="resources/media/png/tear.png" />
+    <Resource Include="resources\media\wav\backwards.wav" LogicalName="resources/media/wav/backwards.wav" />
+    <Resource Include="resources\media\wav\cat-20purr.wav" LogicalName="resources/media/wav/cat%20purr.wav" />
+    <Resource Include="resources\media\wav\general-20alert.wav" LogicalName="resources/media/wav/general%20alert.wav" />
+    <Resource Include="resources\media\wav\okey-dokey.wav" LogicalName="resources/media/wav/okey-dokey.wav" />
+    <Resource Include="resources\media\png\angry.png" LogicalName="resources/media/png/angry.png" />
+    <Resource Include="resources\media\png\warning.png" LogicalName="resources/media/png/warning.png" />
+    <Resource Include="resources\media\wav\insect-20chirp.wav" LogicalName="resources/media/wav/insect%20chirp.wav" />
+    <Resource Include="resources\media\wav\goodbye.wav" LogicalName="resources/media/wav/goodbye.wav" />
+    <Resource Include="resources\media\wav\laughing-201.wav" LogicalName="resources/media/wav/laughing%201.wav" />
+    <Resource Include="resources\media\wav\laughing-202.wav" LogicalName="resources/media/wav/laughing%202.wav" />
+    <Resource Include="resources\media\png\color-20sensor.png" LogicalName="resources/media/png/color%20sensor.png" />
+    <Resource Include="resources\media\png\middle-20left.png" LogicalName="resources/media/png/middle%20left.png" />
+    <Resource Include="resources\media\wav\color.wav" LogicalName="resources/media/wav/color.wav" />
+    <Resource Include="resources\media\png\ev3.png" LogicalName="resources/media/png/ev3.png" />
+    <Resource Include="resources\media\wav\error-20alarm.wav" LogicalName="resources/media/wav/error%20alarm.wav" />
+    <Resource Include="resources\media\wav\object.wav" LogicalName="resources/media/wav/object.wav" />
+    <Resource Include="resources\media\png\sick.png" LogicalName="resources/media/png/sick.png" />
+    <Resource Include="resources\media\wav\two.wav" LogicalName="resources/media/wav/two.wav" />
+    <Resource Include="resources\media\wav\speed-20up.wav" LogicalName="resources/media/wav/speed%20up.wav" />
+    <Resource Include="resources\media\wav\lego.wav" LogicalName="resources/media/wav/lego.wav" />
+    <Resource Include="resources\media\png\nuclear.png" LogicalName="resources/media/png/nuclear.png" />
+    <Resource Include="resources\media\wav\left.wav" LogicalName="resources/media/wav/left.wav" />
+    <Resource Include="resources\media\wav\no.wav" LogicalName="resources/media/wav/no.wav" />
+    <Resource Include="resources\media\png\awake.png" LogicalName="resources/media/png/awake.png" />
+    <Resource Include="resources\media\wav\ouch.wav" LogicalName="resources/media/wav/ouch.wav" />
+    <Resource Include="resources\media\png\snow.png" LogicalName="resources/media/png/snow.png" />
+    <Resource Include="resources\intellisense\intellisensesubroutine.png" LogicalName="resources/intellisense/intellisensesubroutine.png" />
+    <Resource Include="resources\media\wav\hi.wav" LogicalName="resources/media/wav/hi.wav" />
+    <Resource Include="resources\intellisense\intellisenseobject_green.png" LogicalName="resources/intellisense/intellisenseobject_green.png" />
+    <Resource Include="clevericon.ico" LogicalName="clevericon.ico" />
+    <Resource Include="resources\media\png\tired-20left.png" LogicalName="resources/media/png/tired%20left.png" />
+    <Resource Include="resources\media\wav\elephant-20call.wav" LogicalName="resources/media/wav/elephant%20call.wav" />
+    <Resource Include="resources\media\png\pinch-20left.png" LogicalName="resources/media/png/pinch%20left.png" />
+    <Resource Include="resources\media\wav\error.wav" LogicalName="resources/media/wav/error.wav" />
+    <Resource Include="resources\media\png\dial-201.png" LogicalName="resources/media/png/dial%201.png" />
+    <Resource Include="resources\media\png\dial-203.png" LogicalName="resources/media/png/dial%203.png" />
+    <Resource Include="resources\media\png\dial-200.png" LogicalName="resources/media/png/dial%200.png" />
+    <Resource Include="resources\media\png\dial-202.png" LogicalName="resources/media/png/dial%202.png" />
+    <Resource Include="resources\media\png\dial-204.png" LogicalName="resources/media/png/dial%204.png" />
+    <Resource Include="resources\intellisense\intellisensemethod.png" LogicalName="resources/intellisense/intellisensemethod.png" />
+    <Resource Include="resources\intellisense\intellisensevariable.png" LogicalName="resources/intellisense/intellisensevariable.png" />
+    <Resource Include="resources\media\png\pinch-20middle.png" LogicalName="resources/media/png/pinch%20middle.png" />
+    <Resource Include="resources\images\bluebox.png" LogicalName="resources/images/bluebox.png" />
+    <Resource Include="resources\media\png\smile.png" LogicalName="resources/media/png/smile.png" />
+    <Resource Include="resources\media\png\toxic.png" LogicalName="resources/media/png/toxic.png" />
+    <Resource Include="resources\media\png\flowers.png" LogicalName="resources/media/png/flowers.png" />
+    <Resource Include="resources\media\png\sad.png" LogicalName="resources/media/png/sad.png" />
+    <Resource Include="resources\media\wav\three.wav" LogicalName="resources/media/wav/three.wav" />
+    <Resource Include="resources\media\wav\snap.wav" LogicalName="resources/media/wav/snap.wav" />
+    <Resource Include="resources\media\wav\laser.wav" LogicalName="resources/media/wav/laser.wav" />
+    <Resource Include="resources\media\png\hourglass-201.png" LogicalName="resources/media/png/hourglass%201.png" />
+    <Resource Include="resources\media\png\hourglass-202.png" LogicalName="resources/media/png/hourglass%202.png" />
+    <Resource Include="resources\media\png\hourglass-200.png" LogicalName="resources/media/png/hourglass%200.png" />
+    <Resource Include="resources\media\png\winking.png" LogicalName="resources/media/png/winking.png" />
+    <Resource Include="resources\media\wav\right.wav" LogicalName="resources/media/wav/right.wav" />
+    <Resource Include="resources\media\wav\sneezing.wav" LogicalName="resources/media/wav/sneezing.wav" />
+    <Resource Include="resources\media\wav\sorry.wav" LogicalName="resources/media/wav/sorry.wav" />
+    <Resource Include="resources\media\wav\speeding.wav" LogicalName="resources/media/wav/speeding.wav" />
+    <Resource Include="resources\media\wav\start.wav" LogicalName="resources/media/wav/start.wav" />
+    <Resource Include="resources\media\png\knocked-20out.png" LogicalName="resources/media/png/knocked%20out.png" />
+    <Resource Include="resources\media\png\bar-201.png" LogicalName="resources/media/png/bar%201.png" />
+    <Resource Include="resources\media\png\bar-200.png" LogicalName="resources/media/png/bar%200.png" />
+    <Resource Include="resources\media\png\bar-203.png" LogicalName="resources/media/png/bar%203.png" />
+    <Resource Include="resources\media\png\bar-202.png" LogicalName="resources/media/png/bar%202.png" />
+    <Resource Include="resources\media\png\bar-204.png" LogicalName="resources/media/png/bar%204.png" />
+    <Resource Include="resources\media\wav\good.wav" LogicalName="resources/media/wav/good.wav" />
+    <Resource Include="resources\media\png\busy-200.png" LogicalName="resources/media/png/busy%200.png" />
+    <Resource Include="resources\media\png\busy-201.png" LogicalName="resources/media/png/busy%201.png" />
+    <Resource Include="resources\media\wav\stop.wav" LogicalName="resources/media/wav/stop.wav" />
+    <Resource Include="resources\intellisense\object_15x15.png" LogicalName="resources/intellisense/object_15x15.png" />
+    <Resource Include="resources\media\png\play.png" LogicalName="resources/media/png/play.png" />
+    <Resource Include="resources\media\wav\crying.wav" LogicalName="resources/media/wav/crying.wav" />
+    <Resource Include="resources\media\png\evil.png" LogicalName="resources/media/png/evil.png" />
+    <Resource Include="resources\media\wav\slide-20load.wav" LogicalName="resources/media/wav/slide%20load.wav" />
+    <Resource Include="resources\media\wav\mindstorms.wav" LogicalName="resources/media/wav/mindstorms.wav" />
+    <Resource Include="resources\media\png\large-20motor.png" LogicalName="resources/media/png/large%20motor.png" />
+    <Resource Include="resources\media\wav\good-20job.wav" LogicalName="resources/media/wav/good%20job.wav" />
+    <Resource Include="resources\media\png\sleeping.png" LogicalName="resources/media/png/sleeping.png" />
+    <Resource Include="resources\media\png\touch-20sensor.png" LogicalName="resources/media/png/touch%20sensor.png" />
+    <Resource Include="brick\communication\resources\watchdog.txt" LogicalName="brick/communication/resources/watchdog.txt" />
+    <Resource Include="resources\media\png\thumbs-20up.png" LogicalName="resources/media/png/thumbs%20up.png" />
+    <Resource Include="resources\media\wav\nine.wav" LogicalName="resources/media/wav/nine.wav" />
+    <Resource Include="resources\intellisense\intellisenseobject_emerald.png" LogicalName="resources/intellisense/intellisenseobject_emerald.png" />
+    <Resource Include="resources\media\png\ev3-20icon.png" LogicalName="resources/media/png/ev3%20icon.png" />
+    <Resource Include="resources\media\wav\yellow.wav" LogicalName="resources/media/wav/yellow.wav" />
+    <Resource Include="resources\media\png\heart-20large.png" LogicalName="resources/media/png/heart%20large.png" />
+    <Resource Include="resources\media\png\pirate.png" LogicalName="resources/media/png/pirate.png" />
+    <Resource Include="resources\media\wav\sonar.wav" LogicalName="resources/media/wav/sonar.wav" />
+    <Resource Include="resources\cleversplashscreen.png" LogicalName="resources/cleversplashscreen.png" />
+    <Resource Include="resources\media\png\up.png" LogicalName="resources/media/png/up.png" />
+    <Resource Include="resources\media\wav\lift-20load.wav" LogicalName="resources/media/wav/lift%20load.wav" />
+    <Resource Include="resources\media\png\pinch-20right.png" LogicalName="resources/media/png/pinch%20right.png" />
+    <Resource Include="resources\media\wav\blip-203.wav" LogicalName="resources/media/wav/blip%203.wav" />
+    <Resource Include="resources\media\wav\blip-204.wav" LogicalName="resources/media/wav/blip%204.wav" />
+    <Resource Include="resources\media\wav\blip-201.wav" LogicalName="resources/media/wav/blip%201.wav" />
+    <Resource Include="resources\media\wav\blip-202.wav" LogicalName="resources/media/wav/blip%202.wav" />
+    <Resource Include="resources\intellisense\intellisenseobject_red.png" LogicalName="resources/intellisense/intellisenseobject_red.png" />
+    <Resource Include="resources\media\png\dizzy.png" LogicalName="resources/media/png/dizzy.png" />
+    <Resource Include="resources\media\png\target.png" LogicalName="resources/media/png/target.png" />
+    <Resource Include="resources\media\wav\start-20up.wav" LogicalName="resources/media/wav/start%20up.wav" />
+    <Resource Include="resources\intellisense\intellisenseobject_grey.png" LogicalName="resources/intellisense/intellisenseobject_grey.png" />
+    <Resource Include="resources\media\png\us-20sensor.png" LogicalName="resources/media/png/us%20sensor.png" />
+    <Resource Include="resources\media\png\light-20off.png" LogicalName="resources/media/png/light%20off.png" />
+    <Resource Include="resources\media\wav\four.wav" LogicalName="resources/media/wav/four.wav" />
+    <Resource Include="resources\media\png\timer-204.png" LogicalName="resources/media/png/timer%204.png" />
+    <Resource Include="resources\media\png\timer-202.png" LogicalName="resources/media/png/timer%202.png" />
+    <Resource Include="resources\media\png\timer-200.png" LogicalName="resources/media/png/timer%200.png" />
+    <Resource Include="resources\media\png\timer-203.png" LogicalName="resources/media/png/timer%203.png" />
+    <Resource Include="resources\media\png\timer-201.png" LogicalName="resources/media/png/timer%201.png" />
+    <Resource Include="resources\intellisense\intellisenseproperty.png" LogicalName="resources/intellisense/intellisenseproperty.png" />
+    <Resource Include="resources\media\png\sound-20sensor.png" LogicalName="resources/media/png/sound%20sensor.png" />
+    <Resource Include="resources\media\wav\detected.wav" LogicalName="resources/media/wav/detected.wav" />
+    <Resource Include="resources\media\wav\uh-oh.wav" LogicalName="resources/media/wav/uh-oh.wav" />
+    <Resource Include="resources\media\wav\thank-20you.wav" LogicalName="resources/media/wav/thank%20you.wav" />
+    <Resource Include="resources\media\wav\brown.wav" LogicalName="resources/media/wav/brown.wav" />
+    <Resource Include="resources\media\png\disappointed.png" LogicalName="resources/media/png/disappointed.png" />
+    <Resource Include="resources\media\wav\zero.wav" LogicalName="resources/media/wav/zero.wav" />
+    <Resource Include="resources\media\wav\arm-204.wav" LogicalName="resources/media/wav/arm%204.wav" />
+    <Resource Include="resources\media\wav\arm-203.wav" LogicalName="resources/media/wav/arm%203.wav" />
+    <Resource Include="resources\media\wav\arm-202.wav" LogicalName="resources/media/wav/arm%202.wav" />
+    <Resource Include="resources\media\wav\arm-201.wav" LogicalName="resources/media/wav/arm%201.wav" />
+    <Resource Include="resources\media\png\bottom-20left.png" LogicalName="resources/media/png/bottom%20left.png" />
+    <Resource Include="resources\media\wav\insect-20buzz-202.wav" LogicalName="resources/media/wav/insect%20buzz%202.wav" />
+    <Resource Include="resources\media\wav\insect-20buzz-201.wav" LogicalName="resources/media/wav/insect%20buzz%201.wav" />
+    <Resource Include="view\controls\intellisense\image\method.png" LogicalName="view/controls/intellisense/image/method.png" />
+    <Resource Include="resources\media\png\question-20mark.png" LogicalName="resources/media/png/question%20mark.png" />
+    <Resource Include="view\controls\intellisense\image\keyword.png" LogicalName="view/controls/intellisense/image/keyword.png" />
+    <Resource Include="resources\media\wav\five.wav" LogicalName="resources/media/wav/five.wav" />
+    <Resource Include="resources\media\png\dot-20empty.png" LogicalName="resources/media/png/dot%20empty.png" />
+    <Resource Include="resources\media\wav\horn-202.wav" LogicalName="resources/media/wav/horn%202.wav" />
+    <Resource Include="resources\media\png\accept.png" LogicalName="resources/media/png/accept.png" />
+    <Resource Include="resources\media\wav\horn-201.wav" LogicalName="resources/media/wav/horn%201.wav" />
+    <Resource Include="resources\images\folder_open.png" LogicalName="resources/images/folder_open.png" />
+    <Resource Include="resources\media\png\wink.png" LogicalName="resources/media/png/wink.png" />
+    <Resource Include="resources\media\wav\green.wav" LogicalName="resources/media/wav/green.wav" />
+    <Resource Include="resources\media\wav\confirm.wav" LogicalName="resources/media/wav/confirm.wav" />
+    <Resource Include="resources\media\wav\dog-20growl.wav" LogicalName="resources/media/wav/dog%20growl.wav" />
+    <Resource Include="resources\intellisense\intellisenseobject_yellow.png" LogicalName="resources/intellisense/intellisenseobject_yellow.png" />
+    <Resource Include="resources\media\png\middle-20right.png" LogicalName="resources/media/png/middle%20right.png" />
+    <Resource Include="view\controls\intellisense\image\event.png" LogicalName="view/controls/intellisense/image/event.png" />
+    <Resource Include="resources\media\wav\overpower.wav" LogicalName="resources/media/wav/overpower.wav" />
+    <Resource Include="resources\media\png\fire.png" LogicalName="resources/media/png/fire.png" />
+    <Resource Include="resources\media\png\right.png" LogicalName="resources/media/png/right.png" />
+  </ItemGroup>
+</Project>
