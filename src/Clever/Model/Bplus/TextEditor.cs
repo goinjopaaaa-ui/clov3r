@@ -196,6 +196,20 @@ public class TextEditor : IDisposable
 		textArea.SetSelectionBackColor(use: true, BpColors.Select_Color);
 	}
 
+	/// <summary>Applies the editor font family and size from the settings to this editor (v1.2.0).</summary>
+	internal void ApplyFontSettings()
+	{
+		if (textArea == null)
+		{
+			return;
+		}
+		lexer.ReapplyColors();
+		InitColors();
+		int lines = Math.Max(1, textArea.Lines.Count);
+		textArea.Margins[1].Width = textArea.TextWidth(33, new string('9', lines.ToString().Length + 1)) + 2;
+		textArea.Refresh();
+	}
+
 	internal void ReapplyColors()
 	{
 		lexer.ReapplyColors();

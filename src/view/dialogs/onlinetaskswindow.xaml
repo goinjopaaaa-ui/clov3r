@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="Clever.View.Dialogs.OnlineTasksWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="" Width="920" Height="640" MinWidth="760" MinHeight="520" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" WindowStyle="SingleBorderWindow">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="DarkBtn" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource ai_btn_bg}" />
+        <Setter Property="Foreground" Value="{DynamicResource ai_btn_fg}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ai_btn_border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource ai_btn_hover}" />
+                  <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource ai_btn_hover_border}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource ai_btn_pressed}" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" Value="0.5" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="AccentBtn" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource ai_accent}" />
+        <Setter Property="Foreground" Value="{DynamicResource ai_accent_fg}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ai_accent_border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="14,6" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource ai_accent_hover}" />
+                  <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource ai_accent_hover_border}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource ai_accent_pressed}" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" Value="0.5" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="DarkInput" TargetType="TextBox">
+        <Setter Property="Background" Value="{DynamicResource ai_field_bg}" />
+        <Setter Property="Foreground" Value="{DynamicResource ai_field_fg}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ai_btn_border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="7,5" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="CaretBrush" Value="{DynamicResource ai_field_fg}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource ai_accent}" />
+      </Style>
+      <Style x:Key="DarkList" TargetType="ListBox">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource th_text}" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="VirtualizingStackPanel.IsVirtualizing" Value="True" />
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource about_bgd}">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Grid Grid.Row="0" Margin="24,20,24,12">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0" Orientation="Horizontal">
+          <Border Width="40" Height="40" CornerRadius="10" Background="{DynamicResource ai_accent}" VerticalAlignment="Center" Margin="0,0,14,0">
+            <TextBlock Text="☁" FontSize="21" Foreground="{DynamicResource ai_accent_fg}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Name="headerText" FontFamily="Segoe UI" FontSize="19" FontWeight="SemiBold" Foreground="{DynamicResource th_text}" TextWrapping="Wrap" />
+            <TextBlock Name="subText" FontFamily="Segoe UI" FontSize="12" Foreground="{DynamicResource ai_sub}" TextWrapping="Wrap" Margin="0,3,0,0" MaxWidth="480" />
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Name="accountText" FontFamily="Segoe UI" FontSize="12.5" Foreground="{DynamicResource ai_label}" VerticalAlignment="Center" Margin="0,0,10,0" AutomationProperties.AutomationId="onlineAccountText" />
+          <Button Name="accountButton" Style="{StaticResource DarkBtn}" Click="AccountButton_Click" AutomationProperties.AutomationId="onlineAccountButton" />
+        </StackPanel>
+      </Grid>
+      <Grid Grid.Row="1" Margin="24,0,24,0">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="330" />
+          <ColumnDefinition Width="12" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Border Grid.Column="0" CornerRadius="8" Background="{DynamicResource th_surface}" BorderBrush="{DynamicResource th_border}" BorderThickness="1">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock Name="listHeader" Grid.Row="0" FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource ai_label}" Margin="14,11,14,7" />
+            <ListBox Name="tasksList" Grid.Row="1" Style="{StaticResource DarkList}" SelectionChanged="TasksList_SelectionChanged" AutomationProperties.AutomationId="onlineTasksList" Margin="4,0,4,6">
+              <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                  <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                  <Setter Property="Padding" Value="8,7" />
+                  <Setter Property="Margin" Value="2,1" />
+                  <Setter Property="Foreground" Value="{DynamicResource th_text}" />
+                  <Setter Property="Template">
+                    <Setter.Value>
+                      <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="bd" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}" BorderBrush="Transparent" BorderThickness="1">
+                          <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                          <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource ai_btn_hover}" />
+                          </Trigger>
+                          <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource ai_accent}" />
+                            <Setter TargetName="bd" Property="Opacity" Value="0.92" />
+                          </Trigger>
+                        </ControlTemplate.Triggers>
+                      </ControlTemplate>
+                    </Setter.Value>
+                  </Setter>
+                </Style>
+              </ListBox.ItemContainerStyle>
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                      <Border CornerRadius="4" Padding="5,1" Background="{DynamicResource ai_accent}" Opacity="0.9" Margin="0,0,6,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Badge}" FontFamily="Segoe UI" FontSize="10" Foreground="{DynamicResource ai_accent_fg}" />
+                      </Border>
+                      <TextBlock Text="{Binding Title}" FontFamily="Segoe UI" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource th_text}" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding Subtitle}" FontFamily="Segoe UI" FontSize="11.5" Opacity="0.8" Margin="0,3,0,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource th_text}" />
+                    <TextBlock Text="{Binding Preview}" FontFamily="Segoe UI" FontSize="11.5" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" Opacity="0.7" Foreground="{DynamicResource th_text}" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Grid>
+        </Border>
+        <Border Grid.Column="2" CornerRadius="8" Background="{DynamicResource th_surface}" BorderBrush="{DynamicResource th_border}" BorderThickness="1">
+          <Grid Margin="16,13,16,13">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock Name="detailTitle" Grid.Row="0" FontFamily="Segoe UI" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource th_text}" TextWrapping="Wrap" />
+            <TextBlock Name="detailMeta" Grid.Row="1" FontFamily="Segoe UI" FontSize="12" Foreground="{DynamicResource ai_sub}" Margin="0,4,0,0" TextWrapping="Wrap" />
+            <TextBlock Name="detailDesc" Grid.Row="2" FontFamily="Segoe UI" FontSize="12.5" Foreground="{DynamicResource th_text}" TextWrapping="Wrap" LineHeight="18" Margin="0,10,0,10" />
+            <Border Grid.Row="3" CornerRadius="6" Background="{DynamicResource ai_field_bg}" BorderBrush="{DynamicResource th_border}" BorderThickness="1">
+              <TextBox Name="codePreview" IsReadOnly="True" BorderThickness="0" Background="Transparent" Foreground="{DynamicResource ai_field_fg}" FontFamily="Consolas" FontSize="12" AcceptsReturn="True" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Padding="10,8" AutomationProperties.AutomationId="onlineCodePreview" />
+            </Border>
+          </Grid>
+        </Border>
+      </Grid>
+      <Grid Grid.Row="2" Margin="24,12,24,18">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Name="statusText" Grid.Column="0" FontFamily="Segoe UI" FontSize="12" Foreground="{DynamicResource ai_sub}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" AutomationProperties.AutomationId="onlineStatusText" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal">
+          <Button Name="refreshButton" Style="{StaticResource DarkBtn}" Click="RefreshButton_Click" Margin="0,0,8,0" AutomationProperties.AutomationId="onlineRefreshButton" />
+          <Button Name="publishButton" Style="{StaticResource DarkBtn}" Click="PublishButton_Click" Margin="0,0,8,0" AutomationProperties.AutomationId="onlinePublishButton" />
+          <Button Name="openButton" Style="{StaticResource AccentBtn}" Click="OpenButton_Click" AutomationProperties.AutomationId="onlineOpenButton" />
+        </StackPanel>
+      </Grid>
+    </Grid>
+
+    <!-- Overlay: publish form and account form -->
+    <Grid Name="overlay" Background="#99000000" Visibility="Collapsed">
+      <Border Name="publishPanel" Width="640" MaxHeight="580" CornerRadius="10" Background="{DynamicResource about_bgd}" BorderBrush="{DynamicResource th_border}" BorderThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed">
+        <Grid Margin="22,18,22,18">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBlock Name="pubHeader" Grid.Row="0" FontFamily="Segoe UI" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource th_text}" />
+          <TextBlock Name="pubHintText" Grid.Row="1" FontFamily="Segoe UI" FontSize="12" Foreground="{DynamicResource ai_sub}" TextWrapping="Wrap" Margin="0,5,0,0" />
+          <TextBlock Name="pubAuthorText" Grid.Row="2" FontFamily="Segoe UI" FontSize="12.5" Foreground="{DynamicResource ai_label}" TextWrapping="Wrap" Margin="0,8,0,0" AutomationProperties.AutomationId="pubAuthorText" />
+          <StackPanel Grid.Row="3" Margin="0,10,0,0">
+            <TextBlock Name="pubTitleLabel" FontFamily="Segoe UI" FontSize="12" Foreground="{DynamicResource ai_label}" Margin="0,0,0,4" />
+            <TextBox Name="pubTitleBox" Style="{StaticResource DarkInput}" MaxLength="60" AutomationProperties.AutomationId="pubTitleBox" />
+          </StackPanel>
+          <StackPanel Grid.Row="4" Margin="0,10,0,0">
+            <Grid>
+              <TextBlock Name="pubDescLabel" FontFamily="Segoe UI" FontSize="12" Foreground="{DynamicResource ai_label}" Margin="0,0,0,4" />
+              <TextBlock Name="pubDescCounter" FontFamily="Segoe UI" FontSize="11.5" Foreground="{DynamicResource ai_sub}" HorizontalAlignment="Right" />
+            </Grid>
+            <TextBox Name="pubDescBox" Style="{StaticResource DarkInput}" Height="58" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" TextChanged="PubDescBox_TextChanged" AutomationProperties.AutomationId="pubDescBox" />
+          </StackPanel>
+          <Grid Grid.Row="5" Margin="0,10,0,0">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+              <TextBlock Name="pubCodeLabel" FontFamily="Segoe UI" FontSize="12" Foreground="{DynamicResource ai_label}" Margin="0,0,0,4" />
+              <TextBlock Name="pubCodeCounter" FontFamily="Segoe UI" FontSize="11.5" Foreground="{DynamicResource ai_sub}" HorizontalAlignment="Right" />
+            </Grid>
+            <TextBox Name="pubCodeBox" Grid.Row="1" Style="{StaticResource DarkInput}" Height="150" FontFamily="Consolas" FontSize="12" AcceptsReturn="True" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextChanged="PubCodeBox_TextChanged" AutomationProperties.AutomationId="pubCodeBox" />
+          </Grid>
+          <Grid Grid.Row="6" Margin="0,12,0,0">
+            <TextBlock Name="pubErrorText" FontFamily="Segoe UI" FontSize="12" Foreground="#F87171" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,12,0" AutomationProperties.AutomationId="pubErrorText" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+              <Button Name="pubCancelButton" Style="{StaticResource DarkBtn}" Click="PubCancel_Click" Margin="0,0,8,0" AutomationProperties.AutomationId="pubCancelButton" />
+              <Button Name="pubSubmitButton" Style="{StaticResource AccentBtn}" Click="PubSubmit_Click" AutomationProperties.AutomationId="pubSubmitButton" />
+            </StackPanel>
+          </Grid>
+        </Grid>
+      </Border>
+
+      <Border Name="authPanel" Width="430" CornerRadius="10" Background="{DynamicResource about_bgd}" BorderBrush="{DynamicResource th_border}" BorderThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed">
+        <StackPanel Margin="22,18,22,18">
+          <TextBlock Name="authHeader" FontFamily="Segoe UI" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource th_text}" />
+          <TextBlock Name="authHint" FontFamily="Segoe UI" FontSize="12" Foreground="{DynamicResource ai_sub}" TextWrapping="Wrap" LineHeight="17" Margin="0,6,0,0" />
+          <TextBlock Name="authNickLabel" FontFamily="Segoe UI" FontSize="12" Foreground="{DynamicResource ai_label}" Margin="0,12,0,4" />
+          <TextBox Name="authNickBox" Style="{StaticResource DarkInput}" MaxLength="24" AutomationProperties.AutomationId="authNickBox" />
+          <TextBlock Name="authPassLabel" FontFamily="Segoe UI" FontSize="12" Foreground="{DynamicResource ai_label}" Margin="0,10,0,4" />
+          <PasswordBox Name="authPassBox" Background="{DynamicResource ai_field_bg}" Foreground="{DynamicResource ai_field_fg}" BorderBrush="{DynamicResource ai_btn_border}" BorderThickness="1" Padding="7,5" FontFamily="Segoe UI" FontSize="12.5" AutomationProperties.AutomationId="authPassBox" />
+          <TextBlock Name="authPass2Label" FontFamily="Segoe UI" FontSize="12" Foreground="{DynamicResource ai_label}" Margin="0,10,0,4" />
+          <PasswordBox Name="authPass2Box" Background="{DynamicResource ai_field_bg}" Foreground="{DynamicResource ai_field_fg}" BorderBrush="{DynamicResource ai_btn_border}" BorderThickness="1" Padding="7,5" FontFamily="Segoe UI" FontSize="12.5" AutomationProperties.AutomationId="authPass2Box" />
+          <TextBlock Name="authErrorText" FontFamily="Segoe UI" FontSize="12" Foreground="#F87171" TextWrapping="Wrap" Margin="0,10,0,0" AutomationProperties.AutomationId="authErrorText" />
+          <Grid Margin="0,14,0,0">
+            <TextBlock Name="authSwitchText" FontFamily="Segoe UI" FontSize="12" Foreground="{DynamicResource ai_sub}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,10,0" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+              <Button Name="authSwitchButton" Style="{StaticResource DarkBtn}" Click="AuthSwitch_Click" Margin="0,0,8,0" AutomationProperties.AutomationId="authSwitchButton" />
+              <Button Name="authCancelButton" Style="{StaticResource DarkBtn}" Click="AuthCancel_Click" Margin="0,0,8,0" AutomationProperties.AutomationId="authCancelButton" />
+              <Button Name="authSubmitButton" Style="{StaticResource AccentBtn}" Click="AuthSubmit_Click" AutomationProperties.AutomationId="authSubmitButton" />
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

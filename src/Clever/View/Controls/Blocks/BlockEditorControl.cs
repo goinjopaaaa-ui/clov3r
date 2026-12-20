@@ -83,7 +83,7 @@ public partial class BlockEditorControl : UserControl
 		public List<string> SkippedClosers = new List<string>();
 	}
 
-	private static readonly string[] CategoryOrder = new string[] { "motion", "display", "control", "data", "ends" };
+	private static readonly string[] CategoryOrder = new string[] { "motion", "display", "control", "data", "files", "wireless", "ends" };
 
 	private static readonly List<KindDef> KindList = BuildKinds();
 
@@ -124,6 +124,11 @@ public partial class BlockEditorControl : UserControl
 			new KindDef { Kind = "MotorStop", Category = "motion", Params = new[] { new ParamSpec("ports", "A"), new ParamSpec("brake", "True") } },
 			new KindDef { Kind = "MotorMove", Category = "motion", Params = new[] { new ParamSpec("ports", "A"), new ParamSpec("speed", "50"), new ParamSpec("degrees", "360"), new ParamSpec("brake", "True") } },
 			new KindDef { Kind = "MotorSteer", Category = "motion", Params = new[] { new ParamSpec("ports", "AB"), new ParamSpec("speed", "50"), new ParamSpec("turn", "0"), new ParamSpec("degrees", "720"), new ParamSpec("brake", "True") } },
+			// v1.2.0 (#14): encoder movement
+			new KindDef { Kind = "MotorResetCount", Category = "motion", Params = new[] { new ParamSpec("ports", "A") } },
+			new KindDef { Kind = "MotorGetCount", Category = "motion", Params = new[] { new ParamSpec("mport", "A"), new ParamSpec("variable", "count") } },
+			new KindDef { Kind = "MotorMoveEncoder", Category = "motion", Params = new[] { new ParamSpec("ports", "A"), new ParamSpec("speed", "50"), new ParamSpec("counts", "360"), new ParamSpec("brake", "True") } },
+			new KindDef { Kind = "MotorWait", Category = "motion", Params = new[] { new ParamSpec("ports", "A") } },
 			new KindDef { Kind = "LcdClear", Category = "display", Params = new ParamSpec[0] },
 			new KindDef { Kind = "LcdWrite", Category = "display", Params = new[] { new ParamSpec("x", "10"), new ParamSpec("y", "20"), new ParamSpec("text", "Hello") } },
 			new KindDef { Kind = "SpeakerTone", Category = "display", Params = new[] { new ParamSpec("volume", "50"), new ParamSpec("frequency", "500"), new ParamSpec("duration", "500"), new ParamSpec("wait", "True") } },
@@ -135,12 +140,39 @@ public partial class BlockEditorControl : UserControl
 			new KindDef { Kind = "IfStart", Category = "control", Params = new[] { new ParamSpec("condition", "Sensor.ReadPercent(1) > 50") } },
 			new KindDef { Kind = "ElseIf", Category = "control", Params = new[] { new ParamSpec("condition", "Sensor.ReadPercent(1) < 15") } },
 			new KindDef { Kind = "Else", Category = "control", Params = new ParamSpec[0] },
+			// v1.2.0 (#14): Switch/Case (compiled to If/ElseIf/EndIf) and PID regulator
+			new KindDef { Kind = "SwitchStart", Category = "control", Params = new[] { new ParamSpec("variable", "sw"), new ParamSpec("expr", "Sensor.ReadPercent(1)") } },
+			new KindDef { Kind = "Case", Category = "control", Params = new[] { new ParamSpec("value", "1") } },
+			new KindDef { Kind = "PidStep", Category = "control", Params = new[] { new ParamSpec("input", "Sensor.ReadPercent(1)"), new ParamSpec("setpoint", "50"), new ParamSpec("kp", "1.2"), new ParamSpec("ki", "0.0"), new ParamSpec("kd", "0.3"), new ParamSpec("dt", "0.05"), new ParamSpec("output", "u") } },
+			new KindDef { Kind = "PidReset", Category = "control", Params = new[] { new ParamSpec("output", "u") } },
 			new KindDef { Kind = "VarAssign", Category = "data", Params = new[] { new ParamSpec("name", "x"), new ParamSpec("value", "0") } },
 			new KindDef { Kind = "SensorRead", Category = "data", Params = new[] { new ParamSpec("variable", "distance"), new ParamSpec("port", "1") } },
+			// v1.2.0 (#14): color calibration and raw sensor modes
+			new KindDef { Kind = "SensorSetMode", Category = "data", Params = new[] { new ParamSpec("port", "2"), new ParamSpec("mode", "2") } },
+			new KindDef { Kind = "ColorNumber", Category = "data", Params = new[] { new ParamSpec("port", "2"), new ParamSpec("variable", "color") } },
+			new KindDef { Kind = "ColorRgb", Category = "data", Params = new[] { new ParamSpec("port", "2"), new ParamSpec("rvar", "red"), new ParamSpec("gvar", "green"), new ParamSpec("bvar", "blue") } },
+			new KindDef { Kind = "SensorReadRaw", Category = "data", Params = new[] { new ParamSpec("port", "2"), new ParamSpec("index", "0"), new ParamSpec("variable", "raw") } },
+			// v1.2.0 (#14): files on the EV3 brick
+			new KindDef { Kind = "FileOpen", Category = "files", Params = new[] { new ParamSpec("mode", "write"), new ParamSpec("file", "log.txt"), new ParamSpec("handle", "f") } },
+			new KindDef { Kind = "FileWriteLine", Category = "files", Params = new[] { new ParamSpec("handle", "f"), new ParamSpec("text", "Hello EV3") } },
+			new KindDef { Kind = "FileReadLine", Category = "files", Params = new[] { new ParamSpec("handle", "f"), new ParamSpec("variable", "line") } },
+			new KindDef { Kind = "FileWriteByte", Category = "files", Params = new[] { new ParamSpec("handle", "f"), new ParamSpec("byte", "65") } },
+			new KindDef { Kind = "FileReadByte", Category = "files", Params = new[] { new ParamSpec("handle", "f"), new ParamSpec("variable", "byte") } },
+			new KindDef { Kind = "FileConvert", Category = "files", Params = new[] { new ParamSpec("text", "txt"), new ParamSpec("variable", "num") } },
+			new KindDef { Kind = "FileClose", Category = "files", Params = new[] { new ParamSpec("handle", "f") } },
+			// v1.2.0 (#14): Bluetooth messages via Mailbox
+			new KindDef { Kind = "MailboxCreate", Category = "wireless", Params = new[] { new ParamSpec("box", "box1"), new ParamSpec("mode", "text") } },
+			new KindDef { Kind = "MailboxConnect", Category = "wireless", Params = new[] { new ParamSpec("brick", "EV3") } },
+			new KindDef { Kind = "MailboxSend", Category = "wireless", Params = new[] { new ParamSpec("brick", "EV3"), new ParamSpec("box", "box1"), new ParamSpec("message", "Hello") } },
+			new KindDef { Kind = "MailboxSendNumber", Category = "wireless", Params = new[] { new ParamSpec("brick", "EV3"), new ParamSpec("box", "box1"), new ParamSpec("number", "42") } },
+			new KindDef { Kind = "MailboxReceive", Category = "wireless", Params = new[] { new ParamSpec("box", "box1"), new ParamSpec("variable", "msg") } },
+			new KindDef { Kind = "MailboxReceiveNumber", Category = "wireless", Params = new[] { new ParamSpec("box", "box1"), new ParamSpec("variable", "num") } },
+			new KindDef { Kind = "MailboxIsAvailable", Category = "wireless", Params = new[] { new ParamSpec("box", "box1"), new ParamSpec("variable", "flag") } },
 			new KindDef { Kind = "RawCode", Category = "data", Params = new[] { new ParamSpec("code", "' комментарий") } },
 			new KindDef { Kind = "WhileEnd", Category = "ends", Params = new ParamSpec[0] },
 			new KindDef { Kind = "ForEnd", Category = "ends", Params = new ParamSpec[0] },
-			new KindDef { Kind = "EndIf", Category = "ends", Params = new ParamSpec[0] }
+			new KindDef { Kind = "EndIf", Category = "ends", Params = new ParamSpec[0] },
+			new KindDef { Kind = "SwitchEnd", Category = "ends", Params = new ParamSpec[0] }
 		};
 	}
 
@@ -170,6 +202,29 @@ public partial class BlockEditorControl : UserControl
 		m["value"] = new ParamMeta { Width = 120, Tip = AiText.Pick("Значение или выражение Bplus", "Значення або вираз Bplus", "Bplus value or expression") };
 		m["port"] = new ParamMeta { Width = 44, Tip = AiText.Pick("Номер порта датчика: 1–4", "Номер порту датчика: 1–4", "Sensor port number: 1–4") };
 		m["code"] = new ParamMeta { Multiline = true, Width = 400, Tip = AiText.BlockParamTip("code") };
+		// v1.2.0 (#14): parameters of the extended block set
+		m["mport"] = new ParamMeta { Width = 44, Tip = AiText.BlockParamTip("mport") };
+		m["expr"] = new ParamMeta { Width = 190, Tip = AiText.BlockParamTip("expr") };
+		m["kp"] = new ParamMeta { Width = 46, Tip = AiText.BlockParamTip("kp") };
+		m["ki"] = new ParamMeta { Width = 46, Tip = AiText.BlockParamTip("ki") };
+		m["kd"] = new ParamMeta { Width = 46, Tip = AiText.BlockParamTip("kd") };
+		m["dt"] = new ParamMeta { Width = 52, Tip = AiText.BlockParamTip("dt") };
+		m["input"] = new ParamMeta { Width = 170, Tip = AiText.BlockParamTip("input") };
+		m["setpoint"] = new ParamMeta { Width = 64, Tip = AiText.BlockParamTip("setpoint") };
+		m["output"] = new ParamMeta { Width = 70, Tip = AiText.BlockParamTip("output") };
+		m["mode"] = new ParamMeta { Width = 64, Tip = AiText.BlockParamTip("mode") };
+		m["index"] = new ParamMeta { Width = 44, Tip = AiText.BlockParamTip("index") };
+		m["counts"] = new ParamMeta { Width = 64, Tip = AiText.BlockParamTip("counts") };
+		m["rvar"] = new ParamMeta { Width = 74, Tip = AiText.BlockParamTip("rvar") };
+		m["gvar"] = new ParamMeta { Width = 74, Tip = AiText.BlockParamTip("gvar") };
+		m["bvar"] = new ParamMeta { Width = 74, Tip = AiText.BlockParamTip("bvar") };
+		m["file"] = new ParamMeta { Width = 120, Tip = AiText.BlockParamTip("file") };
+		m["handle"] = new ParamMeta { Width = 70, Tip = AiText.BlockParamTip("handle") };
+		m["byte"] = new ParamMeta { Width = 52, Tip = AiText.BlockParamTip("byte") };
+		m["box"] = new ParamMeta { Width = 84, Tip = AiText.BlockParamTip("box") };
+		m["brick"] = new ParamMeta { Width = 84, Tip = AiText.BlockParamTip("brick") };
+		m["message"] = new ParamMeta { Width = 150, Tip = AiText.BlockParamTip("message") };
+		m["number"] = new ParamMeta { Width = 64, Tip = AiText.BlockParamTip("number") };
 		return m;
 	}
 
@@ -220,6 +275,12 @@ public partial class BlockEditorControl : UserControl
 			break;
 		case "data":
 			hex = "#A855F7";
+			break;
+		case "files":
+			hex = "#0EA5E9";
+			break;
+		case "wireless":
+			hex = "#EC4899";
 			break;
 		case "ends":
 			hex = "#EF4444";
@@ -292,7 +353,8 @@ public partial class BlockEditorControl : UserControl
 					Margin = new Thickness(0, 0, 5, 5),
 					Padding = new Thickness(8, 4, 8, 4),
 					FontSize = 12,
-					Tag = kind
+					Tag = kind,
+					ToolTip = AiText.BlockTip(kind)
 				};
 				AutomationProperties.SetAutomationId(btn, "palette_" + kind);
 				AutomationProperties.SetName(btn, AiText.BlockName(kind));
@@ -864,7 +926,7 @@ public partial class BlockEditorControl : UserControl
 			tb.AcceptsReturn = true;
 			tb.TextWrapping = TextWrapping.NoWrap;
 			tb.Height = 62;
-			tb.FontFamily = new FontFamily("Consolas");
+			tb.FontFamily = new FontFamily(Configurations.SafeEditorFont());
 			tb.VerticalContentAlignment = VerticalAlignment.Top;
 			tb.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
 			tb.HorizontalScrollBarVisibility = ScrollBarVisibility.Auto;
@@ -1016,14 +1078,57 @@ public partial class BlockEditorControl : UserControl
 		return sb.ToString();
 	}
 
+	private static string SinglePort(string s)
+	{
+		string p = Ports(s);
+		return (p.Length > 1) ? p.Substring(0, 1) : p;
+	}
+
+	/// <summary>Text/number selector: "number" picks the number variant, everything else keeps the text variant.</summary>
+	private static bool IsNumberMode(string s)
+	{
+		return string.Equals((s ?? "").Trim(), "number", StringComparison.OrdinalIgnoreCase) || string.Equals((s ?? "").Trim(), "число", StringComparison.OrdinalIgnoreCase);
+	}
+
+	/// <summary>File open mode for EV3File: read / write / append (unknown values fall back to write).</summary>
+	private static string FileOpenMethod(string s)
+	{
+		string t = (s ?? "").Trim().ToLowerInvariant();
+		if (t == "read" || t == "r" || t == "чтение")
+		{
+			return "OpenRead";
+		}
+		if (t == "append" || t == "a" || t == "дозапись")
+		{
+			return "OpenAppend";
+		}
+		return "OpenWrite";
+	}
+
+	/// <summary>Plain file name or path on the brick; control characters and quotes are dropped.</summary>
+	private static string PathVal(string s, string def)
+	{
+		string t = (s ?? "").Trim().Replace("\"", "").Replace("'", "");
+		StringBuilder sb = new StringBuilder();
+		foreach (char c in t)
+		{
+			if (!char.IsControl(c))
+			{
+				sb.Append(c);
+			}
+		}
+		string res = sb.ToString().Trim();
+		return (res.Length == 0) ? def : res;
+	}
+
 	private static bool IsOpener(string kind)
 	{
-		return kind == "WhileStart" || kind == "ForStart" || kind == "IfStart";
+		return kind == "WhileStart" || kind == "ForStart" || kind == "IfStart" || kind == "SwitchStart";
 	}
 
 	private static bool IsCloser(string kind)
 	{
-		return kind == "WhileEnd" || kind == "ForEnd" || kind == "EndIf";
+		return kind == "WhileEnd" || kind == "ForEnd" || kind == "EndIf" || kind == "SwitchEnd";
 	}
 
 	private static string CloserFor(string opener)
@@ -1035,6 +1140,10 @@ public partial class BlockEditorControl : UserControl
 		if (opener == "ForStart")
 		{
 			return "ForEnd";
+		}
+		if (opener == "SwitchStart")
+		{
+			return "SwitchEnd";
 		}
 		return "EndIf";
 	}
@@ -1049,10 +1158,27 @@ public partial class BlockEditorControl : UserControl
 		{
 			return "ForStart";
 		}
+		if (closer == "SwitchEnd")
+		{
+			return "SwitchStart";
+		}
 		return "IfStart";
 	}
 
-	private List<string> EmitLines(BlockInstance b, int indent)
+	private static string CloserKeyword(string closer)
+	{
+		if (closer == "WhileEnd")
+		{
+			return "EndWhile";
+		}
+		if (closer == "ForEnd")
+		{
+			return "EndFor";
+		}
+		return "EndIf";
+	}
+
+	private List<string> EmitLines(BlockInstance b, int indent, string switchVar = null, bool caseElseIf = false)
 	{
 		List<string> res = new List<string>();
 		string pad = new string(' ', Math.Max(0, indent) * 2);
@@ -1069,6 +1195,25 @@ public partial class BlockEditorControl : UserControl
 			break;
 		case "MotorSteer":
 			res.Add(pad + "Motor.MoveSteer(" + Quote(Ports(Val(b, "ports"))) + ", " + IntVal(Val(b, "speed"), 50, -100, 100) + ", " + IntVal(Val(b, "turn"), 0, -100, 100) + ", " + IntVal(Val(b, "degrees"), 720, -100000, 100000) + ", " + Quote(BoolVal(Val(b, "brake"))) + ")");
+			break;
+		// v1.2.0 (#14): encoder movement
+		case "MotorResetCount":
+			res.Add(pad + "Motor.ResetCount(" + Quote(Ports(Val(b, "ports"))) + ")");
+			break;
+		case "MotorGetCount":
+			res.Add(pad + VarName(Val(b, "variable"), "count") + " = Motor.GetCount(" + Quote(SinglePort(Val(b, "mport"))) + ")");
+			break;
+		case "MotorMoveEncoder":
+		{
+			string ports = Ports(Val(b, "ports"));
+			string counts = IntVal(Val(b, "counts"), 360, -1000000, 1000000);
+			res.Add(pad + "Motor.ResetCount(" + Quote(ports) + ")");
+			res.Add(pad + "' энкодер: " + counts + " импульсов (360 импульсов = 1 оборот)");
+			res.Add(pad + "Motor.Move(" + Quote(ports) + ", " + IntVal(Val(b, "speed"), 50, -100, 100) + ", " + counts + ", " + Quote(BoolVal(Val(b, "brake"))) + ")");
+			break;
+		}
+		case "MotorWait":
+			res.Add(pad + "Motor.Wait(" + Quote(Ports(Val(b, "ports"))) + ")");
 			break;
 		case "LcdClear":
 			res.Add(pad + "LCD.Clear()");
@@ -1107,6 +1252,38 @@ public partial class BlockEditorControl : UserControl
 		case "Else":
 			res.Add(pad + "Else");
 			break;
+		// v1.2.0 (#14): Switch/Case is compiled into If / ElseIf / EndIf over a temporary variable
+		case "SwitchStart":
+			res.Add(pad + VarName(Val(b, "variable"), "sw") + " = " + Expr(Val(b, "expr"), "0"));
+			break;
+		case "Case":
+			res.Add(pad + (caseElseIf ? "ElseIf " : "If ") + VarName(switchVar, "sw") + " = " + Expr(Val(b, "value"), "0") + " Then");
+			break;
+		case "SwitchEnd":
+			res.Add(pad + "EndIf");
+			break;
+		// v1.2.0 (#14): PID regulator (one step per call)
+		case "PidStep":
+		{
+			string outv = VarName(Val(b, "output"), "u");
+			string err = "pidErr_" + outv;
+			string integral = "pidI_" + outv;
+			string prev = "pidPrev_" + outv;
+			string dt = Expr(Val(b, "dt"), "0.05");
+			res.Add(pad + err + " = (" + Expr(Val(b, "setpoint"), "50") + ") - (" + Expr(Val(b, "input"), "Sensor.ReadPercent(1)") + ")");
+			res.Add(pad + integral + " = " + integral + " + " + err + " * (" + dt + ")");
+			res.Add(pad + outv + " = " + Expr(Val(b, "kp"), "1.2") + " * " + err + " + " + Expr(Val(b, "ki"), "0.0") + " * " + integral + " + " + Expr(Val(b, "kd"), "0.3") + " * (" + err + " - " + prev + ") / (" + dt + ")");
+			res.Add(pad + prev + " = " + err);
+			break;
+		}
+		case "PidReset":
+		{
+			string outv = VarName(Val(b, "output"), "u");
+			res.Add(pad + "pidErr_" + outv + " = 0");
+			res.Add(pad + "pidI_" + outv + " = 0");
+			res.Add(pad + "pidPrev_" + outv + " = 0");
+			break;
+		}
 		case "WhileEnd":
 			res.Add(pad + "EndWhile");
 			break;
@@ -1121,6 +1298,73 @@ public partial class BlockEditorControl : UserControl
 			break;
 		case "SensorRead":
 			res.Add(pad + VarName(Val(b, "variable"), "distance") + " = Sensor.ReadPercent(" + IntVal(Val(b, "port"), 1, 1, 4) + ")");
+			break;
+		// v1.2.0 (#14): sensor modes, color calibration, raw values
+		case "SensorSetMode":
+			res.Add(pad + "Sensor.SetMode(" + IntVal(Val(b, "port"), 1, 1, 4) + ", " + IntVal(Val(b, "mode"), 2, 0, 9) + ")");
+			break;
+		case "ColorNumber":
+		{
+			string cport = IntVal(Val(b, "port"), 2, 1, 4);
+			res.Add(pad + "Sensor.SetMode(" + cport + ", 2)");
+			res.Add(pad + VarName(Val(b, "variable"), "color") + " = Sensor.ReadRawValue(" + cport + ", 0)");
+			break;
+		}
+		case "ColorRgb":
+		{
+			string cport = IntVal(Val(b, "port"), 2, 1, 4);
+			res.Add(pad + "Sensor.SetMode(" + cport + ", 4)");
+			res.Add(pad + VarName(Val(b, "rvar"), "red") + " = Sensor.ReadRawValue(" + cport + ", 0)");
+			res.Add(pad + VarName(Val(b, "gvar"), "green") + " = Sensor.ReadRawValue(" + cport + ", 1)");
+			res.Add(pad + VarName(Val(b, "bvar"), "blue") + " = Sensor.ReadRawValue(" + cport + ", 2)");
+			break;
+		}
+		case "SensorReadRaw":
+			res.Add(pad + VarName(Val(b, "variable"), "raw") + " = Sensor.ReadRawValue(" + IntVal(Val(b, "port"), 1, 1, 4) + ", " + IntVal(Val(b, "index"), 0, 0, 7) + ")");
+			break;
+		// v1.2.0 (#14): files on the EV3 brick (EV3File)
+		case "FileOpen":
+			res.Add(pad + VarName(Val(b, "handle"), "f") + " = EV3File." + FileOpenMethod(Val(b, "mode")) + "(" + Quote(PathVal(Val(b, "file"), "log.txt")) + ")");
+			break;
+		case "FileClose":
+			res.Add(pad + "EV3File.Close(" + VarName(Val(b, "handle"), "f") + ")");
+			break;
+		case "FileWriteLine":
+			res.Add(pad + "EV3File.WriteLine(" + VarName(Val(b, "handle"), "f") + ", " + Quote((Val(b, "text") ?? "").Trim()) + ")");
+			break;
+		case "FileReadLine":
+			res.Add(pad + VarName(Val(b, "variable"), "line") + " = EV3File.ReadLine(" + VarName(Val(b, "handle"), "f") + ")");
+			break;
+		case "FileWriteByte":
+			res.Add(pad + "EV3File.WriteByte(" + VarName(Val(b, "handle"), "f") + ", " + IntVal(Val(b, "byte"), 65, 0, 255) + ")");
+			break;
+		case "FileReadByte":
+			res.Add(pad + VarName(Val(b, "variable"), "byte") + " = EV3File.ReadByte(" + VarName(Val(b, "handle"), "f") + ")");
+			break;
+		case "FileConvert":
+			res.Add(pad + VarName(Val(b, "variable"), "num") + " = EV3File.ConvertToNumber(" + Expr(Val(b, "text"), "txt") + ")");
+			break;
+		// v1.2.0 (#14): Bluetooth messages between bricks (Mailbox)
+		case "MailboxCreate":
+			res.Add(pad + (IsNumberMode(Val(b, "mode")) ? "Mailbox.CreateForNumber(" : "Mailbox.Create(") + Quote(Val(b, "box") ?? "box1") + ")");
+			break;
+		case "MailboxConnect":
+			res.Add(pad + "Mailbox.Connect(" + Quote(Val(b, "brick") ?? "EV3") + ")");
+			break;
+		case "MailboxSend":
+			res.Add(pad + "Mailbox.Send(" + Quote(Val(b, "brick") ?? "EV3") + ", " + Quote(Val(b, "box") ?? "box1") + ", " + Quote((Val(b, "message") ?? "").Trim()) + ")");
+			break;
+		case "MailboxSendNumber":
+			res.Add(pad + "Mailbox.SendNumber(" + Quote(Val(b, "brick") ?? "EV3") + ", " + Quote(Val(b, "box") ?? "box1") + ", " + Expr(Val(b, "number"), "0") + ")");
+			break;
+		case "MailboxReceive":
+			res.Add(pad + VarName(Val(b, "variable"), "msg") + " = Mailbox.Receive(" + Quote(Val(b, "box") ?? "box1") + ")");
+			break;
+		case "MailboxReceiveNumber":
+			res.Add(pad + VarName(Val(b, "variable"), "num") + " = Mailbox.ReceiveNumber(" + Quote(Val(b, "box") ?? "box1") + ")");
+			break;
+		case "MailboxIsAvailable":
+			res.Add(pad + VarName(Val(b, "variable"), "flag") + " = Mailbox.IsAvailable(" + Quote(Val(b, "box") ?? "box1") + ")");
 			break;
 		case "RawCode":
 		{
@@ -1147,6 +1391,7 @@ public partial class BlockEditorControl : UserControl
 		GenResult r = new GenResult();
 		List<string> lines = new List<string>();
 		List<string> stack = new List<string>();
+		List<string> switchVars = new List<string>();
 		int indent = 0;
 		foreach (BlockInstance b in _blocks)
 		{
@@ -1155,6 +1400,79 @@ public partial class BlockEditorControl : UserControl
 				continue;
 			}
 			string kind = b.Kind;
+			if (kind == "SwitchStart")
+			{
+				lines.AddRange(EmitLines(b, indent));
+				stack.Add("SwitchStart");
+				switchVars.Add(VarName(Val(b, "variable"), "sw"));
+				indent++;
+				continue;
+			}
+			if (kind == "Case")
+			{
+				// The body of a case is indented one level deeper than the If/ElseIf line, like any other block.
+				string top = (stack.Count > 0) ? stack[stack.Count - 1] : "";
+				string swVar = (switchVars.Count > 0) ? switchVars[switchVars.Count - 1] : "sw";
+				if (top == "SwitchStart")
+				{
+					stack.Add("Case");
+					lines.AddRange(EmitLines(b, Math.Max(0, indent - 1), swVar));
+				}
+				else if (top == "Case" || top == "CaseElse")
+				{
+					stack[stack.Count - 1] = "Case";
+					lines.AddRange(EmitLines(b, Math.Max(0, indent - 1), swVar, true));
+				}
+				else
+				{
+					r.SkippedClosers.Add(AiText.BlockName(kind));
+				}
+				continue;
+			}
+			if (kind == "Else")
+			{
+				string top = (stack.Count > 0) ? stack[stack.Count - 1] : "";
+				if (top == "IfStart")
+				{
+					lines.AddRange(EmitLines(b, Math.Max(0, indent - 1)));
+					continue;
+				}
+				if (top == "Case")
+				{
+					stack[stack.Count - 1] = "CaseElse";
+					lines.AddRange(EmitLines(b, Math.Max(0, indent - 1)));
+					continue;
+				}
+				r.SkippedClosers.Add(AiText.BlockName(kind));
+				continue;
+			}
+			if (kind == "SwitchEnd")
+			{
+				string top = (stack.Count > 0) ? stack[stack.Count - 1] : "";
+				bool hadCase = top == "Case" || top == "CaseElse";
+				bool hadSwitch = hadCase ? (stack.Count > 1 && stack[stack.Count - 2] == "SwitchStart") : top == "SwitchStart";
+				if (!hadSwitch)
+				{
+					r.SkippedClosers.Add(AiText.BlockName(kind));
+					continue;
+				}
+				if (hadCase)
+				{
+					stack.RemoveAt(stack.Count - 1);
+				}
+				stack.RemoveAt(stack.Count - 1);
+				if (switchVars.Count > 0)
+				{
+					switchVars.RemoveAt(switchVars.Count - 1);
+				}
+				indent = Math.Max(0, indent - 1);
+				if (hadCase)
+				{
+					// a switch without any Case emits no If, so there is nothing to close in the code
+					lines.AddRange(EmitLines(b, indent));
+				}
+				continue;
+			}
 			if (IsCloser(kind))
 			{
 				string expected = OpenerFor(kind);
@@ -1170,14 +1488,16 @@ public partial class BlockEditorControl : UserControl
 				}
 				continue;
 			}
-			if (kind == "ElseIf" || kind == "Else")
+			if (kind == "ElseIf")
 			{
-				if (stack.Count == 0 || stack[stack.Count - 1] != "IfStart")
+				if (stack.Count > 0 && stack[stack.Count - 1] == "IfStart")
+				{
+					lines.AddRange(EmitLines(b, Math.Max(0, indent - 1)));
+				}
+				else
 				{
 					r.SkippedClosers.Add(AiText.BlockName(kind));
-					continue;
 				}
-				lines.AddRange(EmitLines(b, Math.Max(0, indent - 1)));
 				continue;
 			}
 			lines.AddRange(EmitLines(b, indent));
@@ -1187,14 +1507,42 @@ public partial class BlockEditorControl : UserControl
 				indent++;
 			}
 		}
+		// Auto-close everything that is still open (including switches with cases).
 		while (stack.Count > 0)
 		{
-			string opener = stack[stack.Count - 1];
+			string top = stack[stack.Count - 1];
+			if (top == "Case" || top == "CaseElse")
+			{
+				stack.RemoveAt(stack.Count - 1);
+				bool hadSwitch = stack.Count > 0 && stack[stack.Count - 1] == "SwitchStart";
+				if (hadSwitch)
+				{
+					stack.RemoveAt(stack.Count - 1);
+					if (switchVars.Count > 0)
+					{
+						switchVars.RemoveAt(switchVars.Count - 1);
+					}
+				}
+				indent = Math.Max(0, indent - 1);
+				lines.Add(new string(' ', indent * 2) + "EndIf");
+				r.MissedClosers.Add(AiText.BlockName("SwitchEnd"));
+				continue;
+			}
 			stack.RemoveAt(stack.Count - 1);
 			indent = Math.Max(0, indent - 1);
-			string closer = CloserFor(opener);
+			string closer = CloserFor(top);
+			if (closer == "SwitchEnd")
+			{
+				// a switch without any Case emits no If, so there is nothing to close in the code
+				if (switchVars.Count > 0)
+				{
+					switchVars.RemoveAt(switchVars.Count - 1);
+				}
+				r.MissedClosers.Add(AiText.BlockName("SwitchEnd"));
+				continue;
+			}
 			string pad = new string(' ', indent * 2);
-			lines.Add(pad + (closer == "WhileEnd" ? "EndWhile" : (closer == "ForEnd" ? "EndFor" : "EndIf")));
+			lines.Add(pad + CloserKeyword(closer));
 			r.MissedClosers.Add(AiText.BlockName(closer));
 		}
 		if (lines.Count == 0)

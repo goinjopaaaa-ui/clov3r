@@ -11,13 +11,15 @@ if ($LASTEXITCODE -ne 0) {
     throw "Registry helper build failed"
 }
 
-# 2. Pack Help/Localization/Lib/Icons/Media and the helper into the embedded runtime archive.
-& powershell -NoProfile -ExecutionPolicy Bypass -File "$root\tools\pack_runtime.ps1" -DeployDir "$root\runtime_assets" -OutZip "$root\src\runtime\runtime.zip" -RegistryExe "$root\tools\Clov3r Registry.exe"
+# 2. Pack the embedded runtime into two archives (v1.2.0):
+#    runtime.zip - Localization, Help, Lib, Icons and the helper (extracted at startup);
+#    media.zip   - Media (EV3 brick images and sounds, extracted lazily on first use).
+& powershell -NoProfile -ExecutionPolicy Bypass -File "$root\tools\pack_runtime.ps1" -DeployDir "$root\runtime_assets" -OutZip "$root\src\runtime\runtime.zip" -OutMediaZip "$root\src\runtime\media.zip" -RegistryExe "$root\tools\Clov3r Registry.exe"
 if ($LASTEXITCODE -ne 0) {
     throw "Runtime pack failed"
 }
 
-# 3. Build the Release executable (runtime archive and DLLs are embedded into Clov3r.exe).
+# 3. Build the Release executable (runtime archives and DLLs are embedded into Clov3r.exe).
 Push-Location "$root\src"
 try {
     dotnet build -c Release

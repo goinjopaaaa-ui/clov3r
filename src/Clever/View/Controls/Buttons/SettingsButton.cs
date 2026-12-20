@@ -15,17 +15,26 @@ public partial class SettingsButton : UserControl
 {
 	private readonly Dictionary<string, RadioButton> _accentRadios = new Dictionary<string, RadioButton>();
 
+	private readonly Dictionary<int, RadioButton> _snowDensityRadios = new Dictionary<int, RadioButton>();
+
 	private bool _syncingTheme;
 
 	private bool _syncingAutoSave;
 
 	private bool _syncingUpdate;
 
+	private bool _syncingFont;
+
+	private bool _syncingWinter;
+
 	public SettingsButton()
 	{
 		InitializeComponent();
 		ApplyLocalization();
 		SetupAccents();
+		SetupFontCombos();
+		SetupSnowDensity();
+		SyncWinterChecks();
 		UpdateThemeRadios();
 		ThemeManager.ThemeChanged += UpdateThemeRadios;
 		Loaded += delegate
@@ -61,6 +70,28 @@ public partial class SettingsButton : UserControl
 		autoSaveCheck.Content = AiText.SettingsAutoSave;
 		autoSaveCheck.ToolTip = AiText.SettingsAutoSaveTip;
 		SyncAutoSaveCheck();
+		onlineTasksButton.Content = AiText.SettingsOnlineTasks;
+		onlineTasksButton.ToolTip = AiText.SettingsOnlineTasksTip;
+		fontSectionLabel.Text = AiText.SettingsFontSection;
+		fontLabel.Text = AiText.SettingsFontLabel;
+		fontSizeLabel.Text = AiText.SettingsFontSizeLabel;
+		fontHint.Text = AiText.SettingsFontHint;
+		editorFontCombo.ToolTip = AiText.SettingsFontTip;
+		editorFontSizeCombo.ToolTip = AiText.SettingsFontSizeTip;
+		winterSectionLabel.Text = AiText.SettingsWinterSection;
+		snowCheck.Content = AiText.SettingsSnow;
+		snowCheck.ToolTip = AiText.SettingsSnowTip;
+		garlandCheck.Content = AiText.SettingsGarland;
+		garlandCheck.ToolTip = AiText.SettingsGarlandTip;
+		snowDensityLabel.Text = AiText.SettingsSnowDensity;
+		snowDensityLabel.ToolTip = AiText.SettingsSnowDensityTip;
+		foreach (KeyValuePair<int, RadioButton> snowRadio in _snowDensityRadios)
+		{
+			snowRadio.Value.Content = AiText.SnowDensityName(snowRadio.Key);
+			snowRadio.Value.ToolTip = AiText.SettingsSnowDensityTip;
+		}
+		SyncFontControls();
+		SyncWinterChecks();
 		updateSectionLabel.Text = AiText.SettingsUpdatesSection;
 		updateCheck.Content = AiText.SettingsUpdateCheck;
 		updateCheck.ToolTip = AiText.SettingsUpdateCheckTip;
@@ -126,6 +157,205 @@ public partial class SettingsButton : UserControl
 			System.Windows.Automation.AutomationProperties.SetName(rb, AiText.AccentName(id));
 			_accentRadios[id] = rb;
 			accentPanel.Children.Add(rb);
+		}
+	}
+
+	// ===== v1.2.0: editor font (#56) =====
+
+	private void SetupFontCombos()
+	{
+		_syncingFont = true;
+		try
+		{
+			editorFontCombo.Items.Clear();
+			foreach (string font in Configurations.EditorFonts)
+			{
+				editorFontCombo.Items.Add(font);
+			}
+			editorFontSizeCombo.Items.Clear();
+			for (int size = 8; size <= 28; size++)
+			{
+				editorFontSizeCombo.Items.Add(size);
+			}
+		}
+		finally
+		{
+			_syncingFont = false;
+		}
+		SyncFontControls();
+	}
+
+	private void SyncFontControls()
+	{
+		if (editorFontCombo == null || editorFontSizeCombo == null)
+		{
+			return;
+		}
+		_syncingFont = true;
+		try
+		{
+			string font = Configurations.SafeEditorFont();
+			if (!editorFontCombo.Items.Contains(font))
+			{
+				editorFontCombo.Items.Add(font);
+			}
+			editorFontCombo.SelectedItem = font;
+			editorFontSizeCombo.SelectedItem = Configurations.SafeEditorFontSize();
+		}
+		finally
+		{
+			_syncingFont = false;
+		}
+	}
+
+	private void EditorFont_Changed(object sender, SelectionChangedEventArgs e)
+	{
+		if (_syncingFont || Configurations.Get == null)
+		{
+			return;
+		}
+		string font = editorFontCombo.SelectedItem as string;
+		if (string.IsNullOrWhiteSpace(font))
+		{
+			font = "Consolas";
+		}
+		int size = 12;
+		if (editorFontSizeCombo.SelectedItem is int)
+		{
+			size = (int)editorFontSizeCombo.SelectedItem;
+		}
+		size = Math.Max(8, Math.Min(28, size));
+		if (font == Configurations.Get.EditorFont && size == Configurations.Get.EditorFontSize)
+		{
+			return;
+		}
+		Configurations.Get.EditorFont = font;
+		Configurations.Get.EditorFontSize = size;
+		Configurations.Save();
+		ApplyFontToEditors();
+	}
+
+	private void ApplyFontToEditors()
+	{
+		try
+		{
+			TabControl tc = EditorPanel.GetTabControl;
+			if (tc == null)
+			{
+				return;
+			}
+			foreach (object item in tc.Items)
+			{
+				if (item is TabItem ti && ti.Content is Editor ed)
+				{
+					ed.GetTextEditor?.ApplyFontSettings();
+				}
+			}
+		}
+		catch
+		{
+		}
+	}
+
+	// ===== v1.2.0: winter effects (snow, garland, snow density) =====
+
+	private void SetupSnowDensity()
+	{
+		snowDensityPanel.Children.Clear();
+		_snowDensityRadios.Clear();
+		Style style = TryFindResource("ChipRadio") as Style;
+		for (int density = 1; density <= 3; density++)
+		{
+			int captured = density;
+			RadioButton rb = new RadioButton
+			{
+				Style = style,
+				GroupName = "snowDensity",
+				Tag = density,
+				Margin = new Thickness(0, 0, 6, 0),
+				Content = AiText.SnowDensityName(density),
+				ToolTip = AiText.SettingsSnowDensityTip
+			};
+			rb.Checked += delegate
+			{
+				SnowDensityRadio_Checked(captured);
+			};
+			System.Windows.Automation.AutomationProperties.SetAutomationId(rb, "snowDensity_" + density);
+			System.Windows.Automation.AutomationProperties.SetName(rb, AiText.SnowDensityName(density));
+			_snowDensityRadios[density] = rb;
+			snowDensityPanel.Children.Add(rb);
+		}
+		SyncWinterChecks();
+	}
+
+	private int SelectedSnowDensity()
+	{
+		if (Configurations.Get == null)
+		{
+			return 2;
+		}
+		return Math.Max(1, Math.Min(3, Configurations.Get.SnowDensity));
+	}
+
+	private void SyncWinterChecks()
+	{
+		if (snowCheck == null || garlandCheck == null)
+		{
+			return;
+		}
+		_syncingWinter = true;
+		try
+		{
+			bool snow = (Configurations.Get == null || Configurations.Get.Snow);
+			bool garland = (Configurations.Get == null || Configurations.Get.Garland);
+			snowCheck.IsChecked = snow;
+			garlandCheck.IsChecked = garland;
+			int density = SelectedSnowDensity();
+			foreach (KeyValuePair<int, RadioButton> snowRadio in _snowDensityRadios)
+			{
+				snowRadio.Value.IsChecked = (snowRadio.Key == density);
+			}
+			snowDensityPanel.IsEnabled = snow;
+		}
+		finally
+		{
+			_syncingWinter = false;
+		}
+	}
+
+	private void ApplyWinterLive()
+	{
+		MainWindow main = MainWindow.GetContext;
+		if (main != null)
+		{
+			main.ApplyWinterSettings();
+		}
+	}
+
+	private void WinterCheck_Click(object sender, RoutedEventArgs e)
+	{
+		if (_syncingWinter || Configurations.Get == null)
+		{
+			return;
+		}
+		Configurations.Get.Snow = (snowCheck.IsChecked == true);
+		Configurations.Get.Garland = (garlandCheck.IsChecked == true);
+		Configurations.Save();
+		snowDensityPanel.IsEnabled = Configurations.Get.Snow;
+		ApplyWinterLive();
+	}
+
+	private void SnowDensityRadio_Checked(int density)
+	{
+		if (_syncingWinter || Configurations.Get == null)
+		{
+			return;
+		}
+		if (Configurations.Get.SnowDensity != density)
+		{
+			Configurations.Get.SnowDensity = density;
+			Configurations.Save();
+			ApplyWinterLive();
 		}
 	}
 
@@ -312,10 +542,25 @@ public partial class SettingsButton : UserControl
 		UpdateThemeRadios();
 		UpdateZoomValue();
 		SyncUpdateCheck();
+		SyncFontControls();
+		SyncWinterChecks();
 		if (updateStatusText != null)
 		{
 			updateStatusText.Text = "";
 		}
+	}
+
+	private void OnlineTasksButton_Click(object sender, RoutedEventArgs e)
+	{
+		settingsPopup.IsOpen = false;
+		OnlineTasksWindow window = new OnlineTasksWindow();
+		Window owner = MainWindow.GetContext ?? Window.GetWindow(this);
+		if (owner != null && owner.IsVisible)
+		{
+			window.Owner = owner;
+			window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+		}
+		window.ShowDialog();
 	}
 
 	private void Popup_Closed(object sender, EventArgs e)

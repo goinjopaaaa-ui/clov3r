@@ -203,15 +203,18 @@ public class BpLexer : IDisposable
 		Color fore_Color = BpColors.Fore_Color;
 		Color back_Color = BpColors.Back_Color;
 		textArea.StyleResetDefault();
-		textArea.Styles[32].Font = "Consolas";
-		textArea.Styles[32].Size = 12;
+		// v1.2.0: editor font and size come from the settings (Setting.ini lines 75-76), "Consolas" 12 pt by default.
+		string editorFont = Configurations.SafeEditorFont();
+		int editorSize = Configurations.SafeEditorFontSize();
+		textArea.Styles[32].Font = editorFont;
+		textArea.Styles[32].Size = editorSize;
 		textArea.Styles[32].BackColor = back_Color;
 		textArea.Styles[32].ForeColor = fore_Color;
-		textArea.Styles[33].Font = "Consolas";
+		textArea.Styles[33].Font = editorFont;
 		textArea.Styles[33].Bold = false;
 		textArea.Styles[33].Italic = false;
-		textArea.Styles[33].Size = 12;
-		textArea.Styles[38].Font = "Consolas";
+		textArea.Styles[33].Size = editorSize;
+		textArea.Styles[38].Font = editorFont;
 		textArea.Styles[38].Size = 8;
 		textArea.CaretForeColor = fore_Color;
 		textArea.TabWidth = 2;

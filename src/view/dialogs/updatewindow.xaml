@@ -68,6 +68,7 @@
         <RowDefinition Height="Auto" />
         <RowDefinition Height="Auto" />
         <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
       <StackPanel Grid.Row="0" Orientation="Horizontal">
         <Border Width="40" Height="40" CornerRadius="10" Background="{DynamicResource ai_accent}" VerticalAlignment="Center" Margin="0,0,14,0">
@@ -87,7 +88,11 @@
         </StackPanel>
       </Border>
       <TextBlock Name="errorText" Grid.Row="2" Margin="0,12,0,0" FontFamily="Segoe UI" FontSize="12" Foreground="{DynamicResource ai_sub}" TextWrapping="Wrap" Visibility="Collapsed" />
-      <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+      <StackPanel Name="progressPanel" Grid.Row="3" Margin="0,14,0,0" Visibility="Collapsed">
+        <ProgressBar Name="progressBar" Height="10" Minimum="0" Maximum="100" Value="0" Foreground="{DynamicResource ai_accent}" Background="{DynamicResource th_surface}" BorderBrush="{DynamicResource th_border}" BorderThickness="1" AutomationProperties.AutomationId="updateProgressBar" />
+        <TextBlock Name="statusText" Margin="0,7,0,0" FontFamily="Segoe UI" FontSize="12.5" Foreground="{DynamicResource ai_sub}" TextWrapping="Wrap" AutomationProperties.AutomationId="updateStatusText" />
+      </StackPanel>
+      <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
         <Button Name="laterButton" Style="{StaticResource DarkBtn}" Click="LaterButton_Click" Margin="0,0,10,0" AutomationProperties.AutomationId="updateLaterButton" />
         <Button Name="primaryButton" Style="{StaticResource AccentBtn}" Click="PrimaryButton_Click" AutomationProperties.AutomationId="updatePrimaryButton" />
       </StackPanel>

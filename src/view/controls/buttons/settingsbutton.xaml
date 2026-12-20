@@ -88,6 +88,18 @@
           </Setter.Value>
         </Setter>
       </Style>
+      <Style x:Key="DarkCombo" TargetType="ComboBox">
+        <!-- The standard WPF combo box renders its own light chrome, so dark text is always readable on it (both themes). -->
+        <Setter Property="Foreground" Value="#1F2937" />
+        <Setter Property="Background" Value="{DynamicResource ai_field_bg}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ai_btn_border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Padding" Value="6,2" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+      </Style>
       <Style x:Key="DarkCheck" TargetType="CheckBox">
         <Setter Property="Foreground" Value="{DynamicResource ai_label}" />
         <Setter Property="FontSize" Value="12.5" />
@@ -125,6 +137,7 @@
       <RadioButton Name="lightThemeRadio" Style="{StaticResource ChipRadio}" GroupName="settingsThemeRow" Margin="0,0,4,0" Checked="ThemeRadio_Checked" />
       <RadioButton Name="modernThemeRadio" Style="{StaticResource ChipRadio}" GroupName="settingsThemeRow" Margin="0,0,12,0" Checked="ThemeRadio_Checked" />
       <Button Name="editorColorsButton" Style="{StaticResource DarkBtn}" Click="EditorColorsButton_Click" Margin="0,0,8,0" Padding="10,4" />
+      <Button Name="onlineTasksButton" Style="{StaticResource DarkBtn}" Click="OnlineTasksButton_Click" Margin="0,0,8,0" Padding="10,4" AutomationProperties.AutomationId="onlineTasksButton" />
       <Button Name="languageButton" Style="{StaticResource DarkBtn}" Click="LanguageButton_Click" Padding="10,4" />
     </StackPanel>
     <Popup Name="settingsPopup" StaysOpen="False" Placement="Bottom" VerticalOffset="8" HorizontalOffset="-10" PlacementTarget="{Binding ElementName=settingsRow}" AllowsTransparency="True" PopupAnimation="Fade" Closed="Popup_Closed">
@@ -132,6 +145,7 @@
         <Border.Effect>
           <DropShadowEffect BlurRadius="16" ShadowDepth="4" Direction="270" Opacity="0.38" Color="#000000" />
         </Border.Effect>
+        <ScrollViewer MaxHeight="600" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel>
           <TextBlock Name="themeSectionLabel" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource th_text}" Margin="0,0,0,7" />
           <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
@@ -157,6 +171,25 @@
             <TextBlock Name="updateStatusText" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource ai_sub}" />
           </StackPanel>
           <Border Height="1" Background="{DynamicResource th_border}" Opacity="0.6" Margin="0,11,0,11" />
+          <TextBlock Name="fontSectionLabel" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource th_text}" Margin="0,0,0,7" />
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+            <TextBlock Name="fontLabel" FontSize="12.5" Foreground="{DynamicResource ai_label}" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <ComboBox Name="editorFontCombo" Style="{StaticResource DarkCombo}" Width="170" SelectionChanged="EditorFont_Changed" AutomationProperties.AutomationId="editorFontCombo" />
+            <TextBlock Name="fontSizeLabel" FontSize="12.5" Foreground="{DynamicResource ai_label}" VerticalAlignment="Center" Margin="14,0,6,0" />
+            <ComboBox Name="editorFontSizeCombo" Style="{StaticResource DarkCombo}" Width="62" SelectionChanged="EditorFont_Changed" AutomationProperties.AutomationId="editorFontSizeCombo" />
+          </StackPanel>
+          <TextBlock Name="fontHint" FontSize="12" Foreground="{DynamicResource ai_sub}" TextWrapping="Wrap" Margin="0,6,0,0" />
+          <Border Height="1" Background="{DynamicResource th_border}" Opacity="0.6" Margin="0,11,0,11" />
+          <TextBlock Name="winterSectionLabel" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource th_text}" Margin="0,0,0,7" />
+          <StackPanel Orientation="Horizontal">
+            <CheckBox Name="snowCheck" Style="{StaticResource DarkCheck}" Checked="WinterCheck_Click" Unchecked="WinterCheck_Click" Margin="0,0,18,0" AutomationProperties.AutomationId="snowCheck" />
+            <CheckBox Name="garlandCheck" Style="{StaticResource DarkCheck}" Checked="WinterCheck_Click" Unchecked="WinterCheck_Click" AutomationProperties.AutomationId="garlandCheck" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+            <TextBlock Name="snowDensityLabel" FontSize="12.5" Foreground="{DynamicResource ai_label}" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <StackPanel Name="snowDensityPanel" Orientation="Horizontal" VerticalAlignment="Center" />
+          </StackPanel>
+          <Border Height="1" Background="{DynamicResource th_border}" Opacity="0.6" Margin="0,11,0,11" />
           <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
             <TextBlock Name="zoomLabel" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource th_text}" VerticalAlignment="Center" Margin="0,0,10,0" />
             <Button Name="zoomOutButton" Style="{StaticResource DarkBtn}" Click="ZoomOutButton_Click" Padding="9,2" Content="−" FontSize="13" />
@@ -166,6 +199,7 @@
             <TextBlock Name="zoomHint" FontSize="12" Foreground="{DynamicResource ai_sub}" VerticalAlignment="Center" Margin="10,0,0,0" />
           </StackPanel>
         </StackPanel>
+        </ScrollViewer>
       </Border>
     </Popup>
   </Grid>

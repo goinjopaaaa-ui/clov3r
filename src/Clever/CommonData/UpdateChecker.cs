@@ -34,6 +34,22 @@ public sealed class UpdateInfo
 	public string ReleaseNotes = "";
 
 	public string Error = "";
+
+	// v1.2.0 (#48): Clov3r.exe asset of the latest release for one-click installation
+	public string AssetName = "";
+
+	public string AssetUrl = "";
+
+	/// <summary>SHA-256 digest reported by the GitHub API, e.g. "sha256:0c9c4f...". Empty when the release has none.</summary>
+	public string AssetDigest = "";
+
+	public long AssetSize;
+
+	/// <summary>True only when the feed itself was taken from a local file / file: URI (test override CLOV3R_UPDATE_FEED): allows local asset URLs.</summary>
+	public bool AllowLocalAsset;
+
+	/// <summary>True when the release has an exe asset with a SHA-256 digest attached.</summary>
+	public bool CanAutoInstall => !string.IsNullOrWhiteSpace(AssetUrl) && !string.IsNullOrWhiteSpace(AssetDigest) && AssetDigest.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase);
 }
 
 /// <summary>
@@ -53,7 +69,7 @@ internal static class UpdateChecker
 	{
 		get
 		{
-			Version v = Assembly.GetExecutingAssembly().GetName().Version ?? new Version(1, 1, 0, 0);
+			Version v = Assembly.GetExecutingAssembly().GetName().Version ?? new Version(1, 2, 0, 0);
 			return Normalize(v);
 		}
 	}
@@ -105,7 +121,9 @@ internal static class UpdateChecker
 		{
 			using CancellationTokenSource cts = CancellationTokenSource.CreateLinkedTokenSource(outer);
 			cts.CancelAfter(TimeSpan.FromSeconds(8));
-			string json = await FetchAsync(FeedSource, cts.Token).ConfigureAwait(false);
+			string feed = FeedSource;
+			info.AllowLocalAsset = feed.StartsWith("file:", StringComparison.OrdinalIgnoreCase) || (feed.IndexOf("://", StringComparison.Ordinal) < 0 && File.Exists(feed));
+			string json = await FetchAsync(feed, cts.Token).ConfigureAwait(false);
 			Parse(json, info);
 			info.Ok = true;
 		}
@@ -162,7 +180,7 @@ internal static class UpdateChecker
 		{
 			throw new InvalidOperationException("Release version not found in feed");
 		}
-		Version current = ParseVersion(CurrentVersion) ?? new Version(1, 1, 0);
+		Version current = ParseVersion(CurrentVersion) ?? new Version(1, 2, 0);
 		info.LatestVersion = Normalize(latest);
 		info.ReleaseName = GetString(root, "name");
 		info.ReleaseUrl = GetString(root, "html_url");
@@ -171,7 +189,56 @@ internal static class UpdateChecker
 		{
 			info.ReleaseUrl = AiText.UpdateReleaseUrlFallback;
 		}
+		ParseAssets(root, info);
 		info.HasUpdate = latest > current;
+	}
+
+	/// <summary>Picks the Clov3r.exe release asset (name, download URL, SHA-256 digest and size) for the one-click installer.</summary>
+	private static void ParseAssets(Dictionary<string, object> root, UpdateInfo info)
+	{
+		if (!root.TryGetValue("assets", out object raw) || !(raw is object[] assets))
+		{
+			return;
+		}
+		Dictionary<string, object> best = null;
+		foreach (object item in assets)
+		{
+			Dictionary<string, object> asset = item as Dictionary<string, object>;
+			if (asset == null)
+			{
+				continue;
+			}
+			string name = GetString(asset, "name");
+			string url = GetString(asset, "browser_download_url");
+			if (url.Length == 0 || !name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+			{
+				continue;
+			}
+			if (string.Equals(name, "Clov3r.exe", StringComparison.OrdinalIgnoreCase))
+			{
+				best = asset;
+				break;
+			}
+			if (best == null)
+			{
+				best = asset;
+			}
+		}
+		if (best == null)
+		{
+			return;
+		}
+		info.AssetName = GetString(best, "name");
+		info.AssetUrl = GetString(best, "browser_download_url");
+		info.AssetDigest = GetString(best, "digest");
+		if (best.TryGetValue("size", out object sizeObj) && sizeObj != null)
+		{
+			long size;
+			if (long.TryParse(Convert.ToString(sizeObj, CultureInfo.InvariantCulture), NumberStyles.Integer, CultureInfo.InvariantCulture, out size) && size > 0)
+			{
+				info.AssetSize = size;
+			}
+		}
 	}
 
 	private static string GetString(Dictionary<string, object> root, string key)

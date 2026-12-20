@@ -19,8 +19,8 @@
           <RowDefinition Height="25" />
           <RowDefinition Height="25" />
         </Grid.RowDefinitions>
-        <TextBlock Text="Clov3r v1.1.0" Margin="5,0,0,0" Grid.Row="0" FontFamily="Calibri" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" />
-        <TextBlock Text="Автономная сборка Clever IDE: темы, разбор ошибок, конструктор блоков, обновления" Margin="5,0,0,0" Grid.Row="1" FontFamily="Calibri" FontSize="13" Opacity="0.75" VerticalAlignment="Center" TextWrapping="NoWrap" />
+        <TextBlock Text="Clov3r v1.2.0" Margin="5,0,0,0" Grid.Row="0" FontFamily="Calibri" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" />
+        <TextBlock Text="Автономная сборка Clever IDE: темы, зимние эффекты, разбор ошибок, конструктор блоков, онлайн-задачи, обновления" Margin="5,0,0,0" Grid.Row="1" FontFamily="Calibri" FontSize="13" Opacity="0.75" VerticalAlignment="Center" TextWrapping="NoWrap" />
         <TextBlock Text="Оригинальный Clever IDE:" Margin="5,0,0,0" Grid.Row="3" FontFamily="Calibri" FontSize="16" VerticalAlignment="Center" />
         <TextBlock Text="UI design:" Margin="5,0,0,0" Grid.Row="4" FontFamily="Calibri" FontSize="14" VerticalAlignment="Center" />
         <TextBlock Text="ATOMo team." Margin="5,0,0,0" Grid.Row="5" FontFamily="Calibri" FontSize="14" VerticalAlignment="Center" />

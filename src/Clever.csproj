@@ -32,6 +32,7 @@
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="runtime\runtime.zip" LogicalName="Clov3r.runtime.zip" />
+    <EmbeddedResource Include="runtime\media.zip" LogicalName="Clov3r.media.zip" />
     <EmbeddedResource Include="libs\Interpreter.dll" LogicalName="Clov3r.Interpreter.dll" />
     <EmbeddedResource Include="libs\ScintillaNET.dll" LogicalName="Clov3r.ScintillaNET.dll" />
   </ItemGroup>

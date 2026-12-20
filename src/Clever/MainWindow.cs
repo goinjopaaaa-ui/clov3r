@@ -9,6 +9,7 @@ using System.Windows.Input;
 using System.Windows.Markup;
 using Clever.CommonData;
 using Clever.Model.Utils;
+using Clever.View.Controls;
 using Clever.View.Controls.Editors;
 using Clever.View.Controls.Helps;
 using Clever.View.Dialogs;
@@ -25,6 +26,8 @@ public partial class MainWindow : Window, IComponentConnector
 	private static Grid _eidtorGrid;
 
 	private static MainWindow _main;
+
+	private WinterOverlay _winter;
 
 
 
@@ -43,7 +46,23 @@ public partial class MainWindow : Window, IComponentConnector
 		context = (MainWindowVM)base.DataContext;
 		_eidtorGrid = docGrid;
 		_main = this;
+		// v1.2.0: New Year decoration (snow + garland). The overlay ignores mouse input and is configured in the settings popup.
+		_winter = new WinterOverlay();
+		Grid.SetRowSpan(_winter, mainGrid.RowDefinitions.Count);
+		Grid.SetColumnSpan(_winter, mainGrid.ColumnDefinitions.Count);
+		System.Windows.Controls.Panel.SetZIndex(_winter, 5000);
+		mainGrid.Children.Add(_winter);
+		_winter.ApplyFromConfig();
 		App.SplashScreen.Close(new TimeSpan(0, 0, 1));
+	}
+
+	/// <summary>Re-reads the winter effect settings (snow, garland, snow density) and updates the overlay live.</summary>
+	public void ApplyWinterSettings()
+	{
+		if (_winter != null)
+		{
+			_winter.ApplyFromConfig();
+		}
 	}
 
 	private void Window_Closing(object sender, CancelEventArgs e)

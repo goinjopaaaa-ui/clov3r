@@ -49,6 +49,19 @@ internal class Configurations
 
 	internal bool UpdateCheck { get; set; }
 
+	// v1.2.0 settings (indexes 74+): editor font and winter effects. Older configs get the defaults.
+	internal string EditorFont { get; set; }
+
+	internal int EditorFontSize { get; set; }
+
+	internal bool Snow { get; set; }
+
+	internal bool Garland { get; set; }
+
+	internal int SnowDensity { get; set; }
+
+	internal static readonly string[] EditorFonts = new string[] { "Consolas", "Cascadia Mono", "Cascadia Code", "Courier New", "Lucida Console", "JetBrains Mono", "Fira Code", "Segoe UI", "Tahoma", "Verdana" };
+
 	internal bool ShowNumber { get; set; }
 
 	internal bool ShowLine { get; set; }
@@ -296,6 +309,24 @@ internal class Configurations
 			Get.ThemeAccent = ((list.Count >= 72 && !string.IsNullOrWhiteSpace(list[71])) ? list[71].Trim() : "violet");
 			Get.AutoSave = (list.Count < 73 || list[72] != "0");
 			Get.UpdateCheck = (list.Count < 74 || list[73] != "0");
+			Get.EditorFont = ((list.Count >= 75 && !string.IsNullOrWhiteSpace(list[74])) ? list[74].Trim() : "Consolas");
+			int fontSize = 12;
+			if (list.Count >= 76)
+			{
+				int.TryParse(list[75], out fontSize);
+			}
+			Get.EditorFontSize = Math.Max(8, Math.Min(28, fontSize));
+			Get.Snow = (list.Count < 77 || list[76] != "0");
+			Get.Garland = (list.Count < 78 || list[77] != "0");
+			Get.SnowDensity = 2;
+			if (list.Count >= 79)
+			{
+				int density;
+				if (int.TryParse(list[78], out density) && density >= 1 && density <= 3)
+				{
+					Get.SnowDensity = density;
+				}
+			}
 			if (list.Count < 70 && IsLightColor(StringColorToColor(list[50])) && IsDarkColor(StringColorToColor(list[51])))
 			{
 				// Migration: the stored editor colors are the old bright light theme (white background, black text).
@@ -431,6 +462,11 @@ internal class Configurations
 		list.Add(string.IsNullOrEmpty(Get.ThemeAccent) ? "violet" : Get.ThemeAccent);
 		list.Add(Get.AutoSave ? "1" : "0");
 		list.Add(Get.UpdateCheck ? "1" : "0");
+		list.Add(string.IsNullOrWhiteSpace(Get.EditorFont) ? "Consolas" : Get.EditorFont.Trim());
+		list.Add(Math.Max(8, Math.Min(28, Get.EditorFontSize)).ToString());
+		list.Add(Get.Snow ? "1" : "0");
+		list.Add(Get.Garland ? "1" : "0");
+		list.Add(Math.Max(1, Math.Min(3, Get.SnowDensity)).ToString());
 		WriteFile(Get.FullPath, Get.FileName, list);
 	}
 
@@ -481,7 +517,25 @@ internal class Configurations
 		Get.ThemeAccent = "violet";
 		Get.AutoSave = true;
 		Get.UpdateCheck = true;
+		Get.EditorFont = "Consolas";
+		Get.EditorFontSize = 12;
+		Get.Snow = true;
+		Get.Garland = true;
+		Get.SnowDensity = 2;
 		SetDefaultColor();
+	}
+
+	/// <summary>Editor font family from settings, falling back to Consolas when empty or unknown.</summary>
+	internal static string SafeEditorFont()
+	{
+		string f = (Get != null && !string.IsNullOrWhiteSpace(Get.EditorFont)) ? Get.EditorFont.Trim() : "Consolas";
+		return (f.Length > 64) ? "Consolas" : f;
+	}
+
+	internal static int SafeEditorFontSize()
+	{
+		int s = (Get != null) ? Get.EditorFontSize : 12;
+		return Math.Max(8, Math.Min(28, s));
 	}
 
 	internal static void SetThemeColors(bool dark)
