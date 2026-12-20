@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl x:Class="Clever.View.Controls.Blocks.BlockEditorControl" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" mc:Ignorable="d">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <Style x:Key="BlockBtn" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource ai_btn_bg}" />
+        <Setter Property="Foreground" Value="{DynamicResource ai_btn_fg}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ai_btn_border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="12,5" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource ai_btn_hover}" />
+                  <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource ai_btn_hover_border}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource ai_btn_pressed}" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" Value="0.45" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="AccentBtn" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource ai_accent}" />
+        <Setter Property="Foreground" Value="{DynamicResource ai_accent_fg}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ai_accent_border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="16,6" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource ai_accent_hover}" />
+                  <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource ai_accent_hover_border}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource ai_accent_pressed}" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" Value="0.45" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="MiniBtn" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource ai_label}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Width" Value="24" />
+        <Setter Property="Height" Value="20" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="3" Padding="0">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource ai_btn_hover}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource ai_btn_pressed}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="BlockInput" TargetType="TextBox">
+        <Setter Property="Background" Value="{DynamicResource ai_field_bg}" />
+        <Setter Property="Foreground" Value="{DynamicResource ai_field_fg}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource ai_field_fg}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource ai_selection}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ai_btn_border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="5,3" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="FontFamily" Value="Consolas" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="TextBox">
+              <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4">
+                <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                  <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource ai_accent_border}" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" Value="0.5" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="BlockCheck" TargetType="CheckBox">
+        <Setter Property="Foreground" Value="{DynamicResource ai_label}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="CheckBox">
+              <StackPanel Orientation="Horizontal" Background="Transparent">
+                <Border x:Name="box" Width="15" Height="15" CornerRadius="3" Background="{DynamicResource ai_field_bg}" BorderBrush="{DynamicResource ai_btn_border}" BorderThickness="1" VerticalAlignment="Center">
+                  <TextBlock x:Name="mark" Text="✓" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource ai_mark}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" />
+                </Border>
+                <ContentPresenter Margin="6,0,0,0" VerticalAlignment="Center" />
+              </StackPanel>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                  <Setter TargetName="box" Property="Background" Value="{DynamicResource ai_accent}" />
+                  <Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource ai_accent_border}" />
+                  <Setter TargetName="mark" Property="Visibility" Value="Visible" />
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource ai_accent_border}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </UserControl.Resources>
+  <Grid Background="{DynamicResource about_bgd}">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <StackPanel Grid.Row="0" Margin="18,12,18,6">
+      <TextBlock Name="titleText" FontFamily="Segoe UI" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource th_text}" />
+      <TextBlock Name="hintText" FontFamily="Segoe UI" FontSize="12" Foreground="{DynamicResource ai_sub}" TextWrapping="Wrap" Margin="0,3,0,0" />
+      <TextBlock Name="schemeText" FontFamily="Segoe UI" FontSize="12" Foreground="{DynamicResource ai_label}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis" />
+    </StackPanel>
+    <Grid Grid.Row="1" Margin="18,4,18,8">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="236" />
+        <ColumnDefinition Width="10" />
+        <ColumnDefinition Width="*" MinWidth="260" />
+        <ColumnDefinition Width="10" />
+        <ColumnDefinition Width="340" />
+      </Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Background="{DynamicResource th_surface}" BorderBrush="{DynamicResource th_border}" BorderThickness="1" CornerRadius="6">
+        <DockPanel>
+          <TextBlock Name="paletteLabel" DockPanel.Dock="Top" Margin="10,8,10,4" FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource th_text}" />
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="8,0,6,8">
+            <StackPanel Name="palettePanel" />
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+      <Border Grid.Column="2" Background="{DynamicResource th_surface}" BorderBrush="{DynamicResource th_border}" BorderThickness="1" CornerRadius="6">
+        <DockPanel>
+          <TextBlock Name="programLabel" DockPanel.Dock="Top" Margin="10,8,10,4" FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource th_text}" />
+          <ScrollViewer Name="blocksScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="8,0,8,8">
+            <StackPanel Name="blocksPanel" />
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+      <Border Grid.Column="4" Background="{DynamicResource th_surface}" BorderBrush="{DynamicResource th_border}" BorderThickness="1" CornerRadius="6">
+        <DockPanel>
+          <TextBlock Name="previewLabel" DockPanel.Dock="Top" Margin="10,8,10,4" FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource th_text}" />
+          <TextBox Name="previewBox" IsReadOnly="True" AcceptsReturn="True" IsReadOnlyCaretVisible="False" TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" Background="{DynamicResource ai_field_bg}" Foreground="{DynamicResource ai_field_fg}" BorderThickness="0" FontFamily="Consolas" FontSize="12.5" Padding="8,4" AutomationProperties.AutomationId="blocksPreviewBox" />
+        </DockPanel>
+      </Border>
+    </Grid>
+    <Border Grid.Row="2" BorderBrush="{DynamicResource th_border}" BorderThickness="0,1,0,0" Background="{DynamicResource th_surface}" Padding="18,8,18,10">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Name="clearButton" Style="{StaticResource BlockBtn}" Click="ClearButton_Click" Margin="0,0,8,0" AutomationProperties.AutomationId="blocksClearButton" />
+          <Button Name="exportButton" Style="{StaticResource BlockBtn}" Click="ExportButton_Click" Margin="0,0,8,0" AutomationProperties.AutomationId="blocksExportButton" />
+          <Button Name="saveButton" Style="{StaticResource AccentBtn}" Click="SaveButton_Click" AutomationProperties.AutomationId="blocksSaveButton" />
+        </StackPanel>
+        <TextBlock Name="statusText" VerticalAlignment="Center" FontFamily="Segoe UI" FontSize="12" Foreground="{DynamicResource ai_sub}" TextWrapping="Wrap" Margin="0,0,12,0" />
+      </DockPanel>
+    </Border>
+  </Grid>
+</UserControl>

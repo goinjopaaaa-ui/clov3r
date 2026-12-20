@@ -179,8 +179,6 @@ internal class MainWindowVM : INotifyPropertyChanged
 
 	public ICommand EditGotoLineCommand { get; set; }
 
-	public ICommand EditAskAiCommand { get; set; }
-
 	public ICommand CloseProgramCommand { get; set; }
 
 	public ICommand FindCommand { get; set; }
@@ -948,10 +946,6 @@ internal class MainWindowVM : INotifyPropertyChanged
 		EditGotoLineCommand = new RelayCommand(delegate
 		{
 			ShowGotoLineDialog();
-		}, canExecute: true);
-		EditAskAiCommand = new RelayCommand(delegate
-		{
-			AskAiAboutSelection();
 		}, canExecute: true);
 		CloseProgramCommand = new RelayCommand(delegate
 		{
@@ -1831,24 +1825,6 @@ internal class MainWindowVM : INotifyPropertyChanged
 			programData.Menu.IsOpen = false;
 			GotoLineDialog(programData.Editor);
 		}
-	}
-
-	public void AskAiAboutSelection()
-	{
-		ProgramData programData = Project.GetProgramData(CurrentProgram);
-		string code = "";
-		if (programData != null)
-		{
-			try
-			{
-				code = programData.Editor.TextArea.SelectedText;
-			}
-			catch
-			{
-			}
-			programData.Menu.IsOpen = false;
-		}
-		Clever.AI.AiChatWindow.AskAbout(code);
 	}
 
 	private void EditFoldAll()

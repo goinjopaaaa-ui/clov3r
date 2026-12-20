@@ -98,12 +98,6 @@
         </HeaderedContentControl.Header>
         <buttons:CompileButton />
       </TabItem>
-      <TabItem Name="ai" Style="{StaticResource RoundedTabItemBut}" Margin="-6,0,-2,0" Height="26" Width="118" FontFamily="Calibri" FontSize="14" VerticalAlignment="Bottom">
-        <HeaderedContentControl.Header>
-          <TextBlock Name="aiHeaderText" FontFamily="Calibri" FontSize="14" VerticalAlignment="Bottom" Text="ИИ-помощник" />
-        </HeaderedContentControl.Header>
-        <buttons:AiButton />
-      </TabItem>
       <TabItem Name="settings" Style="{StaticResource RoundedTabItemBut}" Margin="-6,0,-2,0" Height="26" Width="100" FontFamily="Calibri" FontSize="14" VerticalAlignment="Bottom">
         <HeaderedContentControl.Header>
           <TextBlock Name="settingsHeaderText" FontFamily="Calibri" FontSize="14" VerticalAlignment="Bottom" Text="Настройки" />

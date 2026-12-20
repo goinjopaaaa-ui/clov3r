@@ -58,38 +58,6 @@
           </Setter.Value>
         </Setter>
       </Style>
-      <Style x:Key="AccentBtn" TargetType="Button">
-        <Setter Property="Background" Value="{DynamicResource ai_accent}" />
-        <Setter Property="Foreground" Value="{DynamicResource ai_accent_fg}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource ai_accent_border}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Padding" Value="14,6" />
-        <Setter Property="FontSize" Value="13" />
-        <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="FontFamily" Value="Segoe UI" />
-        <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="Template">
-          <Setter.Value>
-            <ControlTemplate TargetType="Button">
-              <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}">
-                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-              </Border>
-              <ControlTemplate.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource ai_accent_hover}" />
-                  <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource ai_accent_hover_border}" />
-                </Trigger>
-                <Trigger Property="IsPressed" Value="True">
-                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource ai_accent_pressed}" />
-                </Trigger>
-                <Trigger Property="IsEnabled" Value="False">
-                  <Setter Property="Opacity" Value="0.45" />
-                </Trigger>
-              </ControlTemplate.Triggers>
-            </ControlTemplate>
-          </Setter.Value>
-        </Setter>
-      </Style>
       <Style x:Key="SwatchRadio" TargetType="RadioButton">
         <Setter Property="Width" Value="26" />
         <Setter Property="Height" Value="26" />
@@ -114,58 +82,6 @@
                 </Trigger>
                 <Trigger Property="IsEnabled" Value="False">
                   <Setter Property="Opacity" Value="0.4" />
-                </Trigger>
-              </ControlTemplate.Triggers>
-            </ControlTemplate>
-          </Setter.Value>
-        </Setter>
-      </Style>
-      <Style x:Key="DarkInput" TargetType="TextBox">
-        <Setter Property="Background" Value="{DynamicResource ai_field_bg}" />
-        <Setter Property="Foreground" Value="{DynamicResource ai_field_fg}" />
-        <Setter Property="CaretBrush" Value="{DynamicResource ai_field_fg}" />
-        <Setter Property="SelectionBrush" Value="{DynamicResource ai_selection}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource ai_btn_border}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Padding" Value="7,5" />
-        <Setter Property="FontSize" Value="13" />
-        <Setter Property="FontFamily" Value="Segoe UI" />
-        <Setter Property="Template">
-          <Setter.Value>
-            <ControlTemplate TargetType="TextBox">
-              <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4">
-                <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}" />
-              </Border>
-              <ControlTemplate.Triggers>
-                <Trigger Property="IsKeyboardFocused" Value="True">
-                  <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource ai_accent_border}" />
-                </Trigger>
-                <Trigger Property="IsEnabled" Value="False">
-                  <Setter Property="Opacity" Value="0.5" />
-                </Trigger>
-              </ControlTemplate.Triggers>
-            </ControlTemplate>
-          </Setter.Value>
-        </Setter>
-      </Style>
-      <Style x:Key="DarkPwd" TargetType="PasswordBox">
-        <Setter Property="Background" Value="{DynamicResource ai_field_bg}" />
-        <Setter Property="Foreground" Value="{DynamicResource ai_field_fg}" />
-        <Setter Property="CaretBrush" Value="{DynamicResource ai_field_fg}" />
-        <Setter Property="SelectionBrush" Value="{DynamicResource ai_selection}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource ai_btn_border}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Padding" Value="7,5" />
-        <Setter Property="FontSize" Value="13" />
-        <Setter Property="Template">
-          <Setter.Value>
-            <ControlTemplate TargetType="PasswordBox">
-              <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4">
-                <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
-              </Border>
-              <ControlTemplate.Triggers>
-                <Trigger Property="IsKeyboardFocused" Value="True">
-                  <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource ai_accent_border}" />
                 </Trigger>
               </ControlTemplate.Triggers>
             </ControlTemplate>
@@ -208,7 +124,6 @@
       <RadioButton Name="darkThemeRadio" Style="{StaticResource ChipRadio}" GroupName="settingsThemeRow" Margin="6,0,4,0" Checked="ThemeRadio_Checked" />
       <RadioButton Name="lightThemeRadio" Style="{StaticResource ChipRadio}" GroupName="settingsThemeRow" Margin="0,0,4,0" Checked="ThemeRadio_Checked" />
       <RadioButton Name="modernThemeRadio" Style="{StaticResource ChipRadio}" GroupName="settingsThemeRow" Margin="0,0,12,0" Checked="ThemeRadio_Checked" />
-      <Button Name="aiSettingsButton" Style="{StaticResource DarkBtn}" Click="AiSettingsButton_Click" Margin="0,0,8,0" Padding="10,4" />
       <Button Name="editorColorsButton" Style="{StaticResource DarkBtn}" Click="EditorColorsButton_Click" Margin="0,0,8,0" Padding="10,4" />
       <Button Name="languageButton" Style="{StaticResource DarkBtn}" Click="LanguageButton_Click" Padding="10,4" />
     </StackPanel>
@@ -235,6 +150,13 @@
           </StackPanel>
           <CheckBox Name="autoSaveCheck" Style="{StaticResource DarkCheck}" Margin="0,10,0,0" Checked="AutoSaveCheck_Click" Unchecked="AutoSaveCheck_Click" />
           <Border Height="1" Background="{DynamicResource th_border}" Opacity="0.6" Margin="0,11,0,11" />
+          <TextBlock Name="updateSectionLabel" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource th_text}" Margin="0,0,0,6" />
+          <CheckBox Name="updateCheck" Style="{StaticResource DarkCheck}" Checked="UpdateCheck_Click" Unchecked="UpdateCheck_Click" AutomationProperties.AutomationId="updateCheckBox" />
+          <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+            <Button Name="checkUpdatesButton" Style="{StaticResource DarkBtn}" Click="CheckUpdatesButton_Click" Padding="10,4" AutomationProperties.AutomationId="checkUpdatesButton" />
+            <TextBlock Name="updateStatusText" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource ai_sub}" />
+          </StackPanel>
+          <Border Height="1" Background="{DynamicResource th_border}" Opacity="0.6" Margin="0,11,0,11" />
           <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
             <TextBlock Name="zoomLabel" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource th_text}" VerticalAlignment="Center" Margin="0,0,10,0" />
             <Button Name="zoomOutButton" Style="{StaticResource DarkBtn}" Click="ZoomOutButton_Click" Padding="9,2" Content="−" FontSize="13" />
@@ -242,28 +164,6 @@
             <Button Name="zoomInButton" Style="{StaticResource DarkBtn}" Click="ZoomInButton_Click" Padding="9,2" Content="+" FontSize="13" />
             <Button Name="zoomResetButton" Style="{StaticResource DarkBtn}" Click="ZoomResetButton_Click" Margin="8,0,0,0" Padding="8,2" FontSize="12" />
             <TextBlock Name="zoomHint" FontSize="12" Foreground="{DynamicResource ai_sub}" VerticalAlignment="Center" Margin="10,0,0,0" />
-          </StackPanel>
-          <Border Height="1" Background="{DynamicResource th_border}" Opacity="0.6" Margin="0,11,0,11" />
-          <TextBlock Name="aiSectionLabel" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource th_text}" Margin="0,0,0,8" />
-          <WrapPanel Name="providerPanel" Orientation="Horizontal" />
-          <TextBlock Name="providerHint" FontSize="12" Foreground="{DynamicResource ai_sub}" TextWrapping="Wrap" Margin="0,4,0,11" LineHeight="17" />
-          <StackPanel Name="modelRow" Orientation="Horizontal" Margin="0,0,0,8">
-            <TextBlock Name="modelLabel" Width="190" VerticalAlignment="Center" FontSize="12.5" Foreground="{DynamicResource ai_label}" />
-            <TextBox Name="modelBox" Style="{StaticResource DarkInput}" Width="360" HorizontalAlignment="Left" />
-          </StackPanel>
-          <StackPanel Name="urlRow" Orientation="Horizontal" Margin="0,0,0,8">
-            <TextBlock Name="baseUrlLabel" Width="190" VerticalAlignment="Center" FontSize="12.5" Foreground="{DynamicResource ai_label}" />
-            <TextBox Name="baseUrlBox" Style="{StaticResource DarkInput}" Width="360" HorizontalAlignment="Left" />
-          </StackPanel>
-          <StackPanel Name="keyRow" Orientation="Horizontal" Margin="0,0,0,10">
-            <TextBlock Name="keyLabel" Width="190" VerticalAlignment="Center" FontSize="12.5" Foreground="{DynamicResource ai_label}" />
-            <PasswordBox Name="keyBox" Style="{StaticResource DarkPwd}" Width="360" HorizontalAlignment="Left" />
-          </StackPanel>
-          <CheckBox Name="includeCodeCheck" Style="{StaticResource DarkCheck}" Margin="0,0,0,12" />
-          <StackPanel Orientation="Horizontal">
-            <Button Name="saveButton" Style="{StaticResource AccentBtn}" Click="SaveButton_Click" />
-            <TextBlock Name="savedText" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource ai_saved}" FontSize="12.5" Visibility="Collapsed" />
-            <Button Name="openChatButton" Style="{StaticResource DarkBtn}" Click="OpenChatButton_Click" Margin="18,0,0,0" />
           </StackPanel>
         </StackPanel>
       </Border>

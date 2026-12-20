@@ -14,7 +14,7 @@ namespace Clever.CommonData;
 /// </summary>
 internal static class AppPaths
 {
-	private const string RuntimeVersion = "1.0.0.0";
+	private const string RuntimeVersion = "1.1.0.0";
 
 	private const string ArchiveResource = "Clov3r.runtime.zip";
 

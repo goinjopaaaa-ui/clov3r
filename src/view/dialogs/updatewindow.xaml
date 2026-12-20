@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="Clever.View.Dialogs.UpdateWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="" Width="560" SizeToContent="Height" MaxHeight="620" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" WindowStyle="SingleBorderWindow">
+  <FrameworkElement.Resources>
+    <ResourceDictionary>
+      <Style x:Key="DarkBtn" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource ai_btn_bg}" />
+        <Setter Property="Foreground" Value="{DynamicResource ai_btn_fg}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ai_btn_border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="14,6" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource ai_btn_hover}" />
+                  <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource ai_btn_hover_border}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource ai_btn_pressed}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+      <Style x:Key="AccentBtn" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource ai_accent}" />
+        <Setter Property="Foreground" Value="{DynamicResource ai_accent_fg}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ai_accent_border}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="16,7" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontFamily" Value="Segoe UI" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource ai_accent_hover}" />
+                  <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource ai_accent_hover_border}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource ai_accent_pressed}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+    </ResourceDictionary>
+  </FrameworkElement.Resources>
+  <Grid Background="{DynamicResource about_bgd}">
+    <Grid Margin="26,22,26,22">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <StackPanel Grid.Row="0" Orientation="Horizontal">
+        <Border Width="40" Height="40" CornerRadius="10" Background="{DynamicResource ai_accent}" VerticalAlignment="Center" Margin="0,0,14,0">
+          <TextBlock Text="⬆" FontSize="21" Foreground="{DynamicResource ai_accent_fg}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock Name="headerText" FontFamily="Segoe UI" FontSize="19" FontWeight="SemiBold" Foreground="{DynamicResource th_text}" TextWrapping="Wrap" />
+          <TextBlock Name="subText" FontFamily="Segoe UI" FontSize="12.5" Foreground="{DynamicResource ai_sub}" TextWrapping="Wrap" Margin="0,4,0,0" />
+        </StackPanel>
+      </StackPanel>
+      <Border Name="notesPanel" Grid.Row="1" Margin="0,18,0,0" Padding="14,11,14,12" CornerRadius="8" Background="{DynamicResource th_surface}" BorderBrush="{DynamicResource th_border}" BorderThickness="1">
+        <StackPanel>
+          <TextBlock Name="notesHeader" FontFamily="Segoe UI" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource ai_label}" Margin="0,0,0,6" />
+          <ScrollViewer MaxHeight="210" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <TextBlock Name="notesText" FontFamily="Segoe UI" FontSize="12.5" Foreground="{DynamicResource th_text}" TextWrapping="Wrap" LineHeight="18" />
+          </ScrollViewer>
+        </StackPanel>
+      </Border>
+      <TextBlock Name="errorText" Grid.Row="2" Margin="0,12,0,0" FontFamily="Segoe UI" FontSize="12" Foreground="{DynamicResource ai_sub}" TextWrapping="Wrap" Visibility="Collapsed" />
+      <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+        <Button Name="laterButton" Style="{StaticResource DarkBtn}" Click="LaterButton_Click" Margin="0,0,10,0" AutomationProperties.AutomationId="updateLaterButton" />
+        <Button Name="primaryButton" Style="{StaticResource AccentBtn}" Click="PrimaryButton_Click" AutomationProperties.AutomationId="updatePrimaryButton" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>

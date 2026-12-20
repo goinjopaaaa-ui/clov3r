@@ -6,7 +6,7 @@ using System.Runtime.Versioning;
 using System.Windows;
 
 [assembly: AssemblyTitle("Clov3r")]
-[assembly: AssemblyDescription("Clov3r v1.0.0 - standalone build of the Clever IDE for LEGO EV3 (Bplus) with themes, AI assistant and EV3 monitor")]
+[assembly: AssemblyDescription("Clov3r v1.1.0 - standalone build of the Clever IDE for LEGO EV3 (Bplus) with themes, compiler error helper, visual block builder, updates check and EV3 monitor")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
 [assembly: AssemblyProduct("Clov3r")]
@@ -14,6 +14,6 @@ using System.Windows;
 [assembly: AssemblyTrademark("")]
 [assembly: ComVisible(false)]
 [assembly: ThemeInfo(ResourceDictionaryLocation.None, ResourceDictionaryLocation.SourceAssembly)]
-[assembly: AssemblyFileVersion("1.0.0.0")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyInformationalVersion("1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyInformationalVersion("1.1.0")]

@@ -13,30 +13,19 @@ namespace Clever.View.Controls.Buttons;
 
 public partial class SettingsButton : UserControl
 {
-	private static readonly string[] ProviderIds = new string[5] { "offline", "pollinations", "ollama", "openai", "gemini" };
-
-	private readonly Dictionary<string, RadioButton> _providerRadios = new Dictionary<string, RadioButton>();
-
 	private readonly Dictionary<string, RadioButton> _accentRadios = new Dictionary<string, RadioButton>();
-
-	private AiSettings _settings;
-
-	private string _selectedProvider = "offline";
 
 	private bool _syncingTheme;
 
 	private bool _syncingAutoSave;
 
-	private bool _reloading;
+	private bool _syncingUpdate;
 
 	public SettingsButton()
 	{
 		InitializeComponent();
-		LoadAiSettings();
 		ApplyLocalization();
-		SetupProviders();
 		SetupAccents();
-		ApplyProviderFields();
 		UpdateThemeRadios();
 		ThemeManager.ThemeChanged += UpdateThemeRadios;
 		Loaded += delegate
@@ -54,8 +43,6 @@ public partial class SettingsButton : UserControl
 		darkThemeRadio.ToolTip = AiText.SettingsThemeDarkTip;
 		lightThemeRadio.ToolTip = AiText.SettingsThemeLightTip;
 		modernThemeRadio.ToolTip = AiText.SettingsThemeModernTip;
-		aiSettingsButton.Content = AiText.SettingsAiButton;
-		aiSettingsButton.ToolTip = AiText.SettingsAiTip;
 		editorColorsButton.Content = AiText.SettingsEditorColors;
 		editorColorsButton.ToolTip = AiText.SettingsEditorColorsTip;
 		languageButton.Content = AiText.SettingsLanguage;
@@ -74,6 +61,13 @@ public partial class SettingsButton : UserControl
 		autoSaveCheck.Content = AiText.SettingsAutoSave;
 		autoSaveCheck.ToolTip = AiText.SettingsAutoSaveTip;
 		SyncAutoSaveCheck();
+		updateSectionLabel.Text = AiText.SettingsUpdatesSection;
+		updateCheck.Content = AiText.SettingsUpdateCheck;
+		updateCheck.ToolTip = AiText.SettingsUpdateCheckTip;
+		checkUpdatesButton.Content = AiText.SettingsCheckUpdates;
+		checkUpdatesButton.ToolTip = AiText.SettingsCheckUpdatesTip;
+		updateStatusText.Text = "";
+		SyncUpdateCheck();
 		foreach (KeyValuePair<string, RadioButton> accentRadio in _accentRadios)
 		{
 			accentRadio.Value.ToolTip = AiText.AccentName(accentRadio.Key);
@@ -85,15 +79,6 @@ public partial class SettingsButton : UserControl
 		zoomResetButton.ToolTip = AiText.SettingsZoomResetTip;
 		zoomHint.Text = AiText.SettingsZoomHint;
 		UpdateZoomValue();
-		aiSectionLabel.Text = AiText.SettingsAiSection;
-		modelLabel.Text = AiText.ModelLabel;
-		baseUrlLabel.Text = AiText.BaseUrlLabel;
-		keyLabel.Text = AiText.ApiKeyLabel;
-		saveButton.Content = AiText.SaveButton;
-		savedText.Text = AiText.SavedText;
-		openChatButton.Content = AiText.SettingsOpenChat;
-		openChatButton.ToolTip = AiText.SettingsChatTip;
-		includeCodeCheck.Content = AiText.IncludeCode;
 	}
 
 	private void UpdateThemeRadios()
@@ -169,6 +154,64 @@ public partial class SettingsButton : UserControl
 		}
 		Configurations.Get.AutoSave = (autoSaveCheck.IsChecked == true);
 		Configurations.Save();
+	}
+
+	private void SyncUpdateCheck()
+	{
+		if (updateCheck == null)
+		{
+			return;
+		}
+		_syncingUpdate = true;
+		try
+		{
+			updateCheck.IsChecked = (Configurations.Get == null || Configurations.Get.UpdateCheck);
+		}
+		finally
+		{
+			_syncingUpdate = false;
+		}
+	}
+
+	private void UpdateCheck_Click(object sender, RoutedEventArgs e)
+	{
+		if (_syncingUpdate || Configurations.Get == null)
+		{
+			return;
+		}
+		Configurations.Get.UpdateCheck = (updateCheck.IsChecked == true);
+		Configurations.Save();
+	}
+
+	private async void CheckUpdatesButton_Click(object sender, RoutedEventArgs e)
+	{
+		if (updateCheck == null)
+		{
+			return;
+		}
+		checkUpdatesButton.IsEnabled = false;
+		updateStatusText.Text = AiText.UpdateCheckingText;
+		try
+		{
+			UpdateInfo info = await UpdateChecker.CheckAsync();
+			if (settingsPopup != null)
+			{
+				settingsPopup.IsOpen = false;
+			}
+			UpdateChecker.ShowResult(info, MainWindow.GetContext ?? Window.GetWindow(this));
+		}
+		catch (Exception ex)
+		{
+			updateStatusText.Text = AiText.UpdateErrorHeader + ": " + ex.Message;
+		}
+		finally
+		{
+			checkUpdatesButton.IsEnabled = true;
+			if (updateStatusText != null)
+			{
+				updateStatusText.Text = "";
+			}
+		}
 	}
 
 	private void AccentRadio_Checked(object sender, RoutedEventArgs e)
@@ -265,103 +308,18 @@ public partial class SettingsButton : UserControl
 
 	private void ReloadPanel()
 	{
-		LoadAiSettings();
 		ApplyLocalization();
-		SetupProviders();
-		ApplyProviderFields();
 		UpdateThemeRadios();
 		UpdateZoomValue();
-	}
-
-	private void LoadAiSettings()
-	{
-		_settings = AiSettings.Load();
-		_selectedProvider = AiSettings.NormalizeProvider(_settings.Provider);
-	}
-
-	private void SetupProviders()
-	{
-		providerPanel.Children.Clear();
-		_providerRadios.Clear();
-		Style style = (Style)FindResource("ChipRadio");
-		foreach (string id in ProviderIds)
+		SyncUpdateCheck();
+		if (updateStatusText != null)
 		{
-			RadioButton rb = new RadioButton
-			{
-				Content = AiText.ProviderName(id),
-				Style = style,
-				GroupName = "settingsAiProvider",
-				Tag = id,
-				Margin = new Thickness(0.0, 0.0, 8.0, 6.0),
-				IsChecked = string.Equals(id, _selectedProvider, StringComparison.OrdinalIgnoreCase)
-			};
-			rb.Checked += ProviderRadio_Checked;
-			_providerRadios[id] = rb;
-			providerPanel.Children.Add(rb);
-		}
-	}
-
-	private void ProviderRadio_Checked(object sender, RoutedEventArgs e)
-	{
-		if (_reloading)
-		{
-			return;
-		}
-		if (sender is RadioButton rb && rb.Tag is string id)
-		{
-			_selectedProvider = AiSettings.NormalizeProvider(id);
-			ApplyProviderFields();
-		}
-	}
-
-	private void ApplyProviderFields()
-	{
-		string id = _selectedProvider;
-		bool savedThis = string.Equals(AiSettings.NormalizeProvider(_settings.Provider), id, StringComparison.OrdinalIgnoreCase);
-		providerHint.Text = AiText.ProviderHint(id);
-		modelRow.Visibility = ((id == "offline") ? Visibility.Collapsed : Visibility.Visible);
-		urlRow.Visibility = ((id == "ollama" || id == "openai") ? Visibility.Visible : Visibility.Collapsed);
-		keyRow.Visibility = ((id == "openai" || id == "gemini") ? Visibility.Visible : Visibility.Collapsed);
-		modelBox.Text = ((savedThis && !string.IsNullOrWhiteSpace(_settings.Model)) ? _settings.Model : AiSettings.DefaultModel(id));
-		baseUrlBox.Text = ((savedThis && !string.IsNullOrWhiteSpace(_settings.BaseUrl)) ? _settings.BaseUrl : AiSettings.DefaultBaseUrl(id));
-		keyBox.Password = (savedThis ? _settings.ApiKey : "");
-		includeCodeCheck.IsChecked = _settings.IncludeCode;
-		savedText.Visibility = Visibility.Collapsed;
-	}
-
-	private void AiSettingsButton_Click(object sender, RoutedEventArgs e)
-	{
-		if (settingsPopup.IsOpen)
-		{
-			settingsPopup.IsOpen = false;
-		}
-		else
-		{
-			OpenPanel();
+			updateStatusText.Text = "";
 		}
 	}
 
 	private void Popup_Closed(object sender, EventArgs e)
 	{
-	}
-
-	private void SaveButton_Click(object sender, RoutedEventArgs e)
-	{
-		string id = _selectedProvider;
-		_settings.Provider = id;
-		_settings.Model = ((modelRow.Visibility == Visibility.Visible) ? modelBox.Text.Trim() : "");
-		_settings.BaseUrl = ((urlRow.Visibility == Visibility.Visible) ? baseUrlBox.Text.Trim() : "");
-		_settings.ApiKey = ((keyRow.Visibility == Visibility.Visible) ? keyBox.Password.Trim() : "");
-		_settings.IncludeCode = includeCodeCheck.IsChecked == true;
-		_settings.Save();
-		savedText.Visibility = Visibility.Visible;
-		AiChatWindow.RefreshSettingsFromDisk();
-	}
-
-	private void OpenChatButton_Click(object sender, RoutedEventArgs e)
-	{
-		settingsPopup.IsOpen = false;
-		AiChatWindow.ShowWindow();
 	}
 
 	private void EditorColorsButton_Click(object sender, RoutedEventArgs e)

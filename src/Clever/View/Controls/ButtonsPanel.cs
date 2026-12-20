@@ -45,7 +45,6 @@ public partial class ButtonsPanel : UserControl, IComponentConnector
 		_editPopup = editPopup;
 		_homePopup = homePopup;
 		_compilePopup = compilePopup;
-		aiHeaderText.Text = Clever.AI.AiText.TabTitle;
 		settingsHeaderText.Text = Clever.AI.AiText.TabSettings;
 		ev3MonitorToggle.Content = Clever.AI.AiText.MonitorTitle;
 		ev3MonitorToggle.ToolTip = Clever.AI.AiText.MonitorButtonTooltip;

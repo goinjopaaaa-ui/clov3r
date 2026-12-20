@@ -47,6 +47,8 @@ internal class Configurations
 
 	internal bool AutoSave { get; set; }
 
+	internal bool UpdateCheck { get; set; }
+
 	internal bool ShowNumber { get; set; }
 
 	internal bool ShowLine { get; set; }
@@ -191,6 +193,7 @@ internal class Configurations
 			string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
 			string[] legacyDirs =
 			{
+				Path.Combine(appData, "Clov3r", "1.0.0.0"),
 				Path.Combine(appData, "Clov3r", "1.7.0.0"),
 				Path.Combine(appData, "Clever", "1.7.0.0"),
 				Path.Combine(appData, "Clever", Assembly.GetExecutingAssembly().GetName().Version.ToString())
@@ -292,6 +295,7 @@ internal class Configurations
 			Get.ThemeMode = ((list.Count >= 71 && (list[70] == "modern" || list[70] == "light" || list[70] == "dark")) ? list[70] : (Get.ThemeDark ? "dark" : "light"));
 			Get.ThemeAccent = ((list.Count >= 72 && !string.IsNullOrWhiteSpace(list[71])) ? list[71].Trim() : "violet");
 			Get.AutoSave = (list.Count < 73 || list[72] != "0");
+			Get.UpdateCheck = (list.Count < 74 || list[73] != "0");
 			if (list.Count < 70 && IsLightColor(StringColorToColor(list[50])) && IsDarkColor(StringColorToColor(list[51])))
 			{
 				// Migration: the stored editor colors are the old bright light theme (white background, black text).
@@ -426,6 +430,7 @@ internal class Configurations
 		list.Add(string.IsNullOrEmpty(Get.ThemeMode) ? (Get.ThemeDark ? "dark" : "light") : Get.ThemeMode);
 		list.Add(string.IsNullOrEmpty(Get.ThemeAccent) ? "violet" : Get.ThemeAccent);
 		list.Add(Get.AutoSave ? "1" : "0");
+		list.Add(Get.UpdateCheck ? "1" : "0");
 		WriteFile(Get.FullPath, Get.FileName, list);
 	}
 
@@ -475,6 +480,7 @@ internal class Configurations
 		Get.ThemeMode = "dark";
 		Get.ThemeAccent = "violet";
 		Get.AutoSave = true;
+		Get.UpdateCheck = true;
 		SetDefaultColor();
 	}
 
@@ -634,6 +640,11 @@ internal class Configurations
 			Directory.CreateDirectory(newDir);
 			foreach (string src in Directory.GetFiles(oldDir))
 			{
+				// The AI assistant was removed in v1.1.0: never carry its old AI.ini over.
+				if (string.Equals(Path.GetFileName(src), "AI.ini", StringComparison.OrdinalIgnoreCase))
+				{
+					continue;
+				}
 				string dst = Path.Combine(newDir, Path.GetFileName(src));
 				if (!System.IO.File.Exists(dst))
 				{

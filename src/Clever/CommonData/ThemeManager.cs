@@ -16,7 +16,7 @@ namespace Clever.CommonData;
 /// <summary>
 /// Runtime light/dark theme switcher. All themed colors live in Dictionary/Brushes.xaml keyed by name.
 /// Switching mutates the shared SolidColorBrush instances in place, so every DynamicResource / StaticResource
-/// consumer (including the brick icons and the AI window) is updated instantly without a restart.
+/// consumer (including the brick icons and the dialogs) is updated instantly without a restart.
 /// </summary>
 internal static class ThemeManager
 {

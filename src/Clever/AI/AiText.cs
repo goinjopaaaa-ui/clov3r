@@ -41,10 +41,6 @@ internal static class AiText
 		}
 	}
 
-	public static bool IsRu => Lang == "ru";
-
-	public static string TabTitle => Pick("ИИ-помощник", "ШІ-помічник", "AI Assistant");
-
 	public static string TabSettings => Pick("Настройки", "Налаштування", "Settings");
 
 	public static string ThemeToLight => Pick("☀ Светлая тема", "☀ Світла тема", "☀ Light theme");
@@ -54,40 +50,6 @@ internal static class AiText
 	public static string ThemeToLightTip => Pick("Переключить на светлую тему", "Перемкнути на світлу тему", "Switch to light theme");
 
 	public static string ThemeToDarkTip => Pick("Переключить на тёмную тему", "Перемкнути на темну тему", "Switch to dark theme");
-
-	public static string WindowTitle => Pick("ИИ-помощник Clov3r", "ШІ-помічник Clov3r", "Clov3r AI Assistant");
-
-	public static string HeaderTitle => Pick("ИИ-помощник по Clov3r", "ШІ-помічник з Clov3r", "Clov3r AI Assistant");
-
-	public static string HeaderSub => Pick("Отвечает по официальной справке Clov3r · офлайн и с бесплатными ИИ", "Відповідає за офіційною довідкою Clov3r · офлайн і з безкоштовними ШІ", "Answers from the official Clov3r help · offline and with free AI");
-
-	public static string SettingsButton => Pick("Настройки", "Налаштування", "Settings");
-
-	public static string ClearButton => Pick("Очистить чат", "Очистити чат", "Clear chat");
-
-	public static string SendButton => Pick("Отправить", "Надіслати", "Send");
-
-	public static string StopButton => Pick("Стоп", "Стоп", "Stop");
-
-	public static string InputHint => Pick("Напишите вопрос о Clov3r... (Ctrl+Enter — отправить)", "Напишіть питання про Clov3r... (Ctrl+Enter — надіслати)", "Ask a question about Clov3r... (Ctrl+Enter to send)");
-
-	public static string IncludeCode => Pick("Учитывать код из редактора", "Враховувати код із редактора", "Include editor code");
-
-	public static string YouLabel => Pick("Вы", "Ви", "You");
-
-	public static string AssistantLabel => Pick("ИИ-помощник", "ШІ-помічник", "AI Assistant");
-
-	public static string ProviderFieldLabel => Pick("Провайдер ИИ:", "Провайдер ШІ:", "AI provider:");
-
-	public static string ModelLabel => Pick("Модель (необязательно):", "Модель (необов'язково):", "Model (optional):");
-
-	public static string BaseUrlLabel => Pick("Base URL:", "Base URL:", "Base URL:");
-
-	public static string ApiKeyLabel => Pick("API-ключ:", "API-ключ:", "API key:");
-
-	public static string SaveButton => Pick("Сохранить настройки", "Зберегти налаштування", "Save settings");
-
-	public static string SavedText => Pick("Настройки сохранены", "Налаштування збережено", "Settings saved");
 
 	public static string SettingsThemeCaption => Pick("Тема:", "Тема:", "Theme:");
 
@@ -103,12 +65,6 @@ internal static class AiText
 
 	public static string SettingsThemeHint => Pick("Применяется сразу, без перезапуска", "Застосовується одразу, без перезапуску", "Applies instantly, no restart needed");
 
-	public static string SettingsAiSection => Pick("ИИ-помощник", "ШІ-помічник", "AI assistant");
-
-	public static string SettingsAiButton => Pick("Настройки ИИ ▾", "Налаштування ШІ ▾", "AI settings ▾");
-
-	public static string SettingsAiTip => Pick("Показать или скрыть настройки ИИ-помощника", "Показати або сховати налаштування ШІ-помічника", "Show or hide the AI assistant settings");
-
 	public static string SettingsEditorColors => Pick("Цвета редактора…", "Кольори редактора…", "Editor colors…");
 
 	public static string SettingsEditorColorsTip => Pick("Настроить цвета редактора и подсветки синтаксиса", "Налаштувати кольори редактора та підсвічування синтаксису", "Configure editor and syntax highlighting colors");
@@ -116,10 +72,6 @@ internal static class AiText
 	public static string SettingsLanguage => Pick("Язык интерфейса…", "Мова інтерфейсу…", "Interface language…");
 
 	public static string SettingsLanguageTip => Pick("Выбрать язык интерфейса Clov3r", "Вибрати мову інтерфейсу Clov3r", "Choose the Clov3r interface language");
-
-	public static string SettingsOpenChat => Pick("Открыть чат с ИИ", "Відкрити чат із ШІ", "Open AI chat");
-
-	public static string SettingsChatTip => Pick("Открыть окно ИИ-помощника Clov3r", "Відкрити вікно ШІ-помічника Clov3r", "Open the Clov3r AI assistant window");
 
 	public static string SettingsThemeModern => Pick("✦ Современная", "✦ Сучасна", "✦ Modern");
 
@@ -168,39 +120,6 @@ internal static class AiText
 	public static string RecoveryLater => Pick("Позже", "Пізніше", "Later");
 
 	public static string RecoveryNoPath => Pick("новый файл (ещё не сохранён на диск)", "новий файл (ще не збережений на диск)", "new file (not saved to disk yet)");
-
-	public static string ApplyButton => Pick("Применить…", "Застосувати…", "Apply…");
-
-	public static string ApplyDialogTitle => Pick("Применить правку ИИ", "Застосувати правку ШІ", "Apply AI edit");
-
-	public static string ApplyHint => Pick("Проверьте результат и выберите, как вставить код из ответа ИИ. Изменение можно отменить в редакторе (Ctrl+Z).", "Перевірте результат і виберіть, як вставити код із відповіді ШІ. Зміну можна скасувати в редакторі (Ctrl+Z).", "Review the result and choose how to insert the code from the AI answer. You can undo it in the editor (Ctrl+Z).");
-
-	public static string ApplyHeaderFor(string programName)
-	{
-		string suffix = string.IsNullOrWhiteSpace(programName) ? "" : " — " + programName;
-		return Pick("Правка от ИИ-помощника", "Правка від ШІ-помічника", "Edit from the AI assistant") + suffix;
-	}
-
-	public static string ApplyModeSelection => Pick("Заменить выделение", "Замінити виділене", "Replace selection");
-
-	public static string ApplyModeInsert => Pick("Вставить в позицию курсора", "Вставити в позицію курсора", "Insert at caret");
-
-	public static string ApplyModeAll => Pick("Заменить всю программу", "Замінити всю програму", "Replace whole program");
-
-	public static string ApplyBefore => Pick("До", "До", "Before");
-
-	public static string ApplyAfter => Pick("После", "Після", "After");
-
-	public static string ApplyConfirm => Pick("Применить", "Застосувати", "Apply");
-
-	public static string ApplyCancel => Pick("Отмена", "Скасувати", "Cancel");
-
-	public static string ApplySummary(int beforeLen, int afterLen)
-	{
-		return Pick("Символов в программе: было " + beforeLen + ", станет " + afterLen, "Символів у програмі: було " + beforeLen + ", стане " + afterLen, "Program length: " + beforeLen + " → " + afterLen);
-	}
-
-	public static string ApplyNoCode => Pick("В этом ответе нет блока кода, который можно применить.", "У цій відповіді немає блоку коду, який можна застосувати.", "This answer has no code block to apply.");
 
 	public static string ApplyNoProgram => Pick("Нет открытой программы: откройте вкладку с кодом и повторите.", "Немає відкритої програми: відкрийте вкладку з кодом і повторіть.", "No open program: open a code tab and try again.");
 
@@ -343,12 +262,6 @@ internal static class AiText
 
 	public static string GotoLineCancel => Pick("Отмена", "Скасувати", "Cancel");
 
-	public static string AskAboutMenu => Pick("Спросить ИИ о выделенном", "Запитати ШІ про виділене", "Ask AI about selection");
-
-	public static string AskAboutPrompt => Pick("Объясни, пожалуйста, этот фрагмент кода из Clov3r и подскажи, как его улучшить:", "Поясни, будь ласка, цей фрагмент коду з Clov3r і підкажи, як його покращити:", "Please explain this Clov3r code fragment and suggest how to improve it:");
-
-	public static string AskAboutNoSelection => Pick("Расскажи, как пользоваться редактором кода Clov3r, и перечисли основные горячие клавиши.", "Розкажи, як користуватися редактором коду Clov3r, і перелічи основні гарячі клавіші.", "Tell me how to use the Clov3r code editor and list the main hotkeys.");
-
 	public static string StatusCaret(int line, int column, int selected, int zoom)
 	{
 		int percent = 100 + zoom * 10;
@@ -363,326 +276,257 @@ internal static class AiText
 		return string.Format("Стр {0}, стлб {1}{2}  |  {3}%", line, column, (selected > 0) ? string.Format("  |  Выделено: {0}", selected) : "", percent);
 	}
 
-	public static string ThinkingText => Pick("Думаю...", "Думаю...", "Thinking...");
 
-	public static string StopGenerationNote => Pick("Генерация остановлена.", "Генерацію зупинено.", "Generation stopped.");
+	// ===== v1.1.0: settings tabs, block builder, error analysis, updates =====
 
-	public static string OfflineNote => Pick("Офлайн-режим: ответ составлен по официальной справке Clov3r.", "Офлайн-режим: відповідь складено за офіційною довідкою Clov3r.", "Offline mode: the answer was composed from the official Clov3r help.");
+	public static string SettingsWindowTitle => Pick("Настройки Clov3r", "Налаштування Clov3r", "Clov3r Settings");
 
-	public static string SourcesLabel => Pick("Источники (справка Clov3r):", "Джерела (довідка Clov3r):", "Sources (Clov3r help):");
+	public static string SettingsTabColors => Pick("Цвета редактора", "Кольори редактора", "Editor colors");
 
-	public static string ShowExcerptsText => Pick("Показать выдержки из справки", "Показати витяги з довідки", "Show help excerpts");
+	public static string SettingsTabBlocks => Pick("Конструктор блоков", "Конструктор блоків", "Block builder");
 
-	public static string HideExcerptsText => Pick("Скрыть выдержки из справки", "Сховати витяги з довідки", "Hide help excerpts");
+	public static string SettingsUpdatesSection => Pick("Обновления", "Оновлення", "Updates");
 
-	public static string CopyButton => Pick("Копировать", "Копіювати", "Copy");
+	public static string SettingsUpdateCheck => Pick("Проверять обновления при запуске", "Перевіряти оновлення під час запуску", "Check for updates at startup");
 
-	public static string CopiedText => Pick("Скопировано", "Скопійовано", "Copied");
+	public static string SettingsUpdateCheckTip => Pick("При запуске проверять на GitHub, вышла ли новая версия Clov3r, и показывать ссылку на релиз", "Під час запуску перевіряти на GitHub, чи вийшла нова версія Clov3r, і показувати посилання на реліз", "Check GitHub at startup for a new Clov3r release and show a link to it");
 
-	public static string SimilarLabel => Pick("Похожие разделы справки:", "Схожі розділи довідки:", "Related help topics:");
+	public static string SettingsCheckUpdates => Pick("Проверить обновления", "Перевірити оновлення", "Check for updates");
 
-	public static string ParamsLabel => Pick("Параметры:", "Параметри:", "Parameters:");
+	public static string SettingsCheckUpdatesTip => Pick("Проверить наличие новой версии Clov3r на GitHub прямо сейчас", "Перевірити наявність нової версії Clov3r на GitHub зараз", "Check GitHub for a new Clov3r version right now");
 
-	public static string ReturnsLabel => Pick("Возвращает:", "Повертає:", "Returns:");
+	public static string UpdateWindowTitle => Pick("Обновление Clov3r", "Оновлення Clov3r", "Clov3r update");
 
-	public static string ExampleLabel => Pick("Пример:", "Приклад:", "Example:");
+	public static string UpdateCheckingText => Pick("Проверка обновлений…", "Перевірка оновлень…", "Checking for updates…");
 
-	public static string TypeWord => Pick(" — объект/модуль", " — об'єкт/модуль", " — object/module");
+	public static string UpdateNewHeader(string version) => Pick("Доступна новая версия Clov3r " + version, "Доступна нова версія Clov3r " + version, "Clov3r " + version + " is available");
 
-	public static string KeywordWord => Pick(" — ключевое слово", " — ключове слово", " — keyword");
+	public static string UpdateNewSub(string current, string latest) => Pick("У вас установлена версия " + current + " · Новая версия: " + latest, "У вас встановлена версія " + current + " · Нова версія: " + latest, "Installed version: " + current + " · New version: " + latest);
 
-	public static string WelcomeText => Pick(
-		"Привет! Я бесплатный ИИ-помощник, встроенный в Clov3r. Я изучил официальную справку программы (разделы Help на русском, английском и украинском) и отвечаю на вопросы по языку Bplus и работе с LEGO EV3.\n\n" +
-		"Просто напишите вопрос обычными словами — например, «как вывести текст на экран» или «как ехать вперёд 2 секунды». Я найду подходящие статьи справки, покажу параметры и пример кода.\n\n" +
-		"По умолчанию я работаю полностью офлайн — по официальной справке, без интернета и ключей. В «Настройках» можно включить бесплатный облачный ИИ Pollinations (без ключа, ограничение — 1 ответ в 45 секунд), полностью бесплатную локальную Ollama (без интернета и лимитов), Google Gemini или свой OpenAI-совместимый API. Если выбранный ИИ недоступен, я автоматически отвечаю сам — по справке.",
-		"Привіт! Я безкоштовний ШІ-помічник, вбудований у Clov3r. Я вивчив офіційну довідку програми (розділи Help) і відповідаю на запитання щодо мови Bplus та роботи з LEGO EV3.\n\n" +
-		"Просто напишіть запитання звичайними словами — наприклад, «як вивести текст на екран» або «як їхати вперед 2 секунди». Я знайду відповідні статті довідки, покажу параметри та приклад коду.\n\n" +
-		"За замовчуванням я працюю повністю офлайн — за офіційною довідкою, без інтернету та ключів. У «Налаштуваннях» можна увімкнути безкоштовний хмарний ШІ Pollinations (без ключа, обмеження — 1 відповідь за 45 секунд), повністю безкоштовну локальну Ollama (без інтернету та лімітів), Google Gemini або власний OpenAI-сумісний API. Якщо вибраний ШІ недоступний, я автоматично відповідаю сам — за довідкою.",
-		"Hi! I am a free AI assistant built into Clov3r. I have studied the official Clov3r help (Help sections) and answer questions about the Bplus language and LEGO EV3 programming.\n\n" +
-		"Just ask in plain words — for example, \"how to print text on the LCD\" or \"how to drive forward for 2 seconds\". I will find the relevant help articles, show parameters and a code example.\n\n" +
-		"By default I work fully offline, from the official help, with no internet and no keys. In Settings you can enable the free Pollinations cloud AI (no key, limit — 1 reply per 45 seconds), fully free local Ollama (no internet, no limits), Google Gemini, or your own OpenAI-compatible API. If the selected AI is unavailable, I automatically answer by myself from the help docs.");
+	public static string UpdateLatestHeader => Pick("У вас последняя версия", "У вас остання версія", "You have the latest version");
 
-	public static string[] Suggestions => Lang switch
+	public static string UpdateLatestSub(string current) => Pick("Установлена самая свежая версия Clov3r " + current + ".", "Встановлена найсвіжіша версія Clov3r " + current + ".", "Clov3r " + current + " is the newest version.");
+
+	public static string UpdateErrorHeader => Pick("Не удалось проверить обновления", "Не вдалося перевірити оновлення", "Could not check for updates");
+
+	public static string UpdateErrorSub(string error) => Pick("Проверьте подключение к интернету и попробуйте позже.", "Перевірте підключення до інтернету та спробуйте пізніше.", "Check your internet connection and try again later.") + (string.IsNullOrWhiteSpace(error) ? "" : "\n" + error);
+
+	public static string UpdateNotesHeader => Pick("Что нового:", "Що нового:", "What's new:");
+
+	public static string UpdateDownloadButton => Pick("Скачать с GitHub", "Завантажити з GitHub", "Download from GitHub");
+
+	public static string UpdateLaterButton => Pick("Позже", "Пізніше", "Later");
+
+	public static string UpdateCloseButton => Pick("Закрыть", "Закрити", "Close");
+
+	public static string UpdateOpenFailed => Pick("Не удалось открыть ссылку в браузере: ", "Не вдалося відкрити посилання в браузері: ", "Could not open the link in the browser: ");
+
+	public static string UpdateReleaseUrlFallback => "https://github.com/goinjopaaaa-ui/clov3r/releases/latest";
+
+	public static string ExplainErrorButton => Pick("Объяснить/исправить ошибку", "Пояснити/виправити помилку", "Explain/fix error");
+
+	public static string ExplainErrorButtonTip => Pick("Разобрать ошибку компилятора: причина, как исправить и автоисправление", "Розібрати помилку компілятора: причина, як виправити та автовиправлення", "Analyze the compiler error: cause, how to fix and auto-fix");
+
+	public static string ErrorWindowTitle => Pick("Разбор ошибки компилятора", "Розбір помилки компілятора", "Compiler error analysis");
+
+	public static string ErrorWindowHeader => Pick("Разбор ошибки", "Розбір помилки", "Error analysis");
+
+	public static string ErrorWindowSub => Pick("Встроенный разбор ошибок Bplus (работает без интернета)", "Вбудований розбір помилок Bplus (працює без інтернету)", "Built-in Bplus error analysis (works offline)");
+
+	public static string ErrorApplyButton => Pick("Применить исправление", "Застосувати виправлення", "Apply fix");
+
+	public static string ErrorCloseButton => Pick("Закрыть", "Закрити", "Close");
+
+	public static string ErrorAppliedText => Pick("Исправление применено к программе. Закройте окно и скомпилируйте снова (F5).", "Виправлення застосовано до програми. Закрийте вікно та скомпілюйте знову (F5).", "The fix has been applied to the program. Close this window and compile again (F5).");
+
+	public static string ErrorApplyFailedText => Pick("Не удалось применить исправление: программа открыта только для чтения или файл не найден.", "Не вдалося застосувати виправлення: програма відкрита лише для читання або файл не знайдено.", "Could not apply the fix: the program is read-only or the file was not found.");
+
+	public static string ErrorOfflineNote => Pick("Разбор выполнен по правилам компилятора Bplus.", "Розбір виконано за правилами компілятора Bplus.", "Analysis performed using Bplus compiler rules.");
+
+	public static string ErrorUserBubble(int line, string code, string message)
 	{
-		"en" => new string[5] { "How to control motors?", "How to print text on the LCD?", "How to read the color sensor?", "How to write a For loop?", "How to play a sound?" },
-		"ua" => new string[5] { "Як керувати моторами?", "Як вивести текст на екран LCD?", "Як зчитати датчик кольору?", "Як зробити цикл For?", "Як відтворити звук?" },
-		_ => new string[5] { "Как управлять моторами?", "Как вывести текст на экран LCD?", "Как читать датчик цвета?", "Как сделать цикл For?", "Как воспроизвести звук?" },
-	};
+		string where = line > 0 ? Pick(" (строка " + line + ", код " + code + ")", " (рядок " + line + ", код " + code + ")", " (line " + line + ", code " + code + ")") : (string.IsNullOrEmpty(code) ? "" : Pick(" (код " + code + ")", " (код " + code + ")", " (code " + code + ")"));
+		string ask = Pick(". Объясни и исправь.", ". Поясни та виправ.", ". Explain and fix it.");
+		return Pick("Ошибка компилятора", "Помилка компілятора", "Compiler error") + where + ": " + (message ?? "").Trim() + ask;
+	}
 
-	public static string ProviderName(string id)
+	public static string ErrorHeader(int line, string code, string message)
 	{
-		switch (AiSettings.NormalizeProvider(id))
+		string where = line > 0 ? Pick(" в строке " + line, " у рядку " + line, " on line " + line) : "";
+		string codePart = string.IsNullOrEmpty(code) ? "" : Pick(" (код " + code + ")", " (код " + code + ")", " (code " + code + ")");
+		return Pick("Ошибка компилятора", "Помилка компілятора", "Compiler error") + where + codePart + ": " + message;
+	}
+
+	public static string ErrorSourceLine => Pick("Строка с ошибкой:", "Рядок з помилкою:", "Line with the error:");
+
+	public static string ErrorHowToFix => Pick("Как исправить:", "Як виправити:", "How to fix:");
+
+	public static string ErrorFixApplied => Pick("Автоматическое исправление:", "Автоматичне виправлення:", "Automatic fix:");
+
+	public static string ErrorFixedSummary(string summary) => Pick("Что исправлено: ", "Що виправлено: ", "What was fixed: ") + summary;
+
+	public static string ErrorApplyHint => Pick("Нажмите «Применить исправление» — программа будет исправлена автоматически (отменить можно в редакторе: Ctrl+Z).", "Натисніть «Застосувати виправлення» — програму буде виправлено автоматично (скасувати можна в редакторі: Ctrl+Z).", "Click \"Apply fix\" to correct the program automatically (undo in the editor: Ctrl+Z).");
+
+	public static string ErrorNoAutoFix => Pick("Автоматически исправить эту ошибку нельзя — внесите правку вручную по подсказке выше.", "Автоматично виправити цю помилку не можна — внесіть правку вручну за підказкою вище.", "This error cannot be fixed automatically — apply the fix manually using the hints above.");
+
+	public static string ErrorRelatedHelp => Pick("Похожие разделы справки:", "Схожі розділи довідки:", "Related help topics:");
+
+	public static string ErrorProgramLabel => Pick("Программа: ", "Програма: ", "Program: ");
+
+	public static string BlocksTitle => Pick("Конструктор блоков Bplus", "Конструктор блоків Bplus", "Bplus block builder");
+
+	public static string BlocksHint => Pick("Нажимайте на блоки слева — они добавляются в программу. Настройте параметры, при необходимости измените порядок стрелками и нажмите «Сохранить в код».", "Натискайте на блоки ліворуч — вони додаються до програми. Налаштуйте параметри, за потреби змініть порядок стрілками та натисніть «Зберегти в код».", "Click blocks on the left to add them to the program. Adjust parameters, reorder with arrows if needed, then click \"Save to code\".");
+
+	public static string BlocksPalette => Pick("Блоки", "Блоки", "Blocks");
+
+	public static string BlocksProgram => Pick("Программа", "Програма", "Program");
+
+	public static string BlocksPreview => Pick("Код Bplus", "Код Bplus", "Bplus code");
+
+	public static string BlocksScheme(string name) => Pick("Схема: ", "Схема: ", "Scheme: ") + name;
+
+	public static string BlocksNoProgram => Pick("нет открытой программы — будет создан новый файл Program1.bp", "немає відкритої програми — буде створено новий файл Program1.bp", "no open program — a new Program1.bp file will be created");
+
+	public static string BlocksEmpty => Pick("Пока нет блоков. Добавьте первый блок из палитры слева.", "Поки немає блоків. Додайте перший блок із палітри ліворуч.", "No blocks yet. Add the first block from the palette on the left.");
+
+	public static string BlocksEmptyPreview => "' Добавьте блоки из палитры слева";
+
+	public static string BlocksSaveToCode => Pick("Сохранить в код", "Зберегти в код", "Save to code");
+
+	public static string BlocksSaveToCodeTip => Pick("Перенести сгенерированный код Bplus в редактор активной программы и вернуться к коду", "Перенести згенерований код Bplus у редактор активної програми та повернутися до коду", "Put the generated Bplus code into the active program editor and return to the code");
+
+	public static string BlocksExport => Pick("Экспорт в .bp…", "Експорт у .bp…", "Export to .bp…");
+
+	public static string BlocksExportTip => Pick("Сохранить сгенерированный код в отдельный файл .bp", "Зберегти згенерований код в окремий файл .bp", "Save the generated code to a separate .bp file");
+
+	public static string BlocksClear => Pick("Очистить", "Очистити", "Clear");
+
+	public static string BlocksClearTip => Pick("Удалить все блоки из схемы", "Видалити всі блоки зі схеми", "Remove all blocks from the scheme");
+
+	public static string BlocksApplyDone(string name) => Pick("Код сохранён в программу " + name + ". Открываю редактор…", "Код збережено в програму " + name + ". Відкриваю редактор…", "Code saved to " + name + ". Opening the editor…");
+
+	public static string BlocksApplyFailed => Pick("Не удалось применить код: ", "Не вдалося застосувати код: ", "Could not apply the code: ");
+
+	public static string BlocksExported(string path) => Pick("Код экспортирован: " + path, "Код експортовано: " + path, "Code exported: " + path);
+
+	public static string BlocksExportFailed => Pick("Не удалось экспортировать: ", "Не вдалося експортувати: ", "Could not export: ");
+
+	public static string BlocksExportDialogTitle => Pick("Экспорт кода Bplus", "Експорт коду Bplus", "Export Bplus code");
+
+	public static string BlocksCodeHeader => "' Сгенерировано конструктором блоков Clov3r";
+
+	public static string BlocksWarnUnclosed(string names) => Pick("Не хватает закрывающих блоков — добавлены автоматически: " + names, "Не вистачає закриваючих блоків — додано автоматично: " + names, "Missing closing blocks were added automatically: " + names);
+
+	public static string BlocksWarnSkipped(string names) => Pick("Лишние закрывающие блоки пропущены: " + names, "Зайві закриваючі блоки пропущено: " + names, "Extra closing blocks were skipped: " + names);
+
+	public static string BlocksSaved => Pick("Схема сохранена", "Схему збережено", "Scheme saved");
+
+	public static string BlockCategory(string category)
+	{
+		switch (category)
 		{
-		case "offline":
-			return Pick("Офлайн-справка (без интернета)", "Офлайн-довідка (без інтернету)", "Offline help (no internet)");
-		case "ollama":
-			return Pick("Ollama — локальный ИИ (бесплатно)", "Ollama — локальний ШІ (безкоштовно)", "Ollama — local AI (free)");
-		case "openai":
-			return Pick("OpenAI-совместимый API (свой ключ)", "OpenAI-сумісний API (власний ключ)", "OpenAI-compatible API (your key)");
-		case "gemini":
-			return Pick("Google Gemini (бесплатный ключ)", "Google Gemini (безкоштовний ключ)", "Google Gemini (free key)");
+		case "motion":
+			return Pick("Движение", "Рух", "Motion");
+		case "display":
+			return Pick("Экран и звук", "Екран і звук", "Display & sound");
+		case "control":
+			return Pick("Управление", "Керування", "Control");
+		case "data":
+			return Pick("Переменные и код", "Змінні та код", "Variables & code");
+		case "ends":
+			return Pick("Закрытие блоков", "Закриття блоків", "Block closers");
 		default:
-			return Pick("Pollinations — бесплатно, без ключа", "Pollinations — безкоштовно, без ключа", "Pollinations — free, no key");
+			return category;
 		}
 	}
 
-	public static string ProviderHint(string id)
+	public static string BlockName(string kind)
 	{
-		switch (AiSettings.NormalizeProvider(id))
+		switch (kind)
 		{
-		case "offline":
-			return Pick("Поиск по официальной справке Clov3r без интернета: ответы составляются из подходящих статей документации. Работает всегда и без ключей.", "Пошук за офіційною довідкою Clov3r без інтернету: відповіді складаються з відповідних статей документації. Працює завжди і без ключів.", "Searches the official Clov3r help offline: answers are composed from the matching documentation articles. Always works, no keys needed.");
-		case "ollama":
-			return Pick("Полностью бесплатный ИИ на вашем компьютере — без интернета и лимитов. Установите Ollama (ollama.com), в терминале выполните «ollama pull llama3.2» и запустите «ollama serve». Base URL по умолчанию: http://localhost:11434/v1", "Повністю безкоштовний ШІ на вашому комп'ютері — без інтернету та лімітів. Встановіть Ollama (ollama.com), у терміналі виконайте «ollama pull llama3.2» і запустіть «ollama serve». Base URL за замовчуванням: http://localhost:11434/v1", "Completely free AI on your computer — no internet and no limits. Install Ollama (ollama.com), run \"ollama pull llama3.2\" and start \"ollama serve\". Default Base URL: http://localhost:11434/v1");
-		case "openai":
-			return Pick("Любой OpenAI-совместимый сервис: OpenAI, OpenRouter (есть бесплатные модели), Groq, Together и др. Укажите Base URL, модель и API-ключ. Пример: https://openrouter.ai/api/v1 или https://api.groq.com/openai/v1", "Будь-який OpenAI-сумісний сервіс: OpenAI, OpenRouter (є безкоштовні моделі), Groq, Together та ін. Вкажіть Base URL, модель і API-ключ. Приклад: https://openrouter.ai/api/v1 або https://api.groq.com/openai/v1", "Any OpenAI-compatible service: OpenAI, OpenRouter (free models available), Groq, Together, etc. Specify Base URL, model and API key. Example: https://openrouter.ai/api/v1 or https://api.groq.com/openai/v1");
-		case "gemini":
-			return Pick("Бесплатный API-ключ можно получить в Google AI Studio (aistudio.google.com) и вставить сюда. Модель по умолчанию: gemini-2.0-flash.", "Безкоштовний API-ключ можна отримати в Google AI Studio (aistudio.google.com) і вставити сюди. Модель за замовчуванням: gemini-2.0-flash.", "Get a free API key in Google AI Studio (aistudio.google.com) and paste it here. Default model: gemini-2.0-flash.");
-		default:
-			return Pick("Бесплатный облачный ИИ без регистрации и ключа (модель openai-fast). Ограничение сервиса: 1 ответ в 45 секунд на сеть; сервис может быть временно перегружен. Если он недоступен или лимит исчерпан, я автоматически отвечаю сам — по справке (офлайн).", "Безкоштовний хмарний ШІ без реєстрації та ключа (модель openai-fast). Обмеження сервісу: 1 відповідь за 45 секунд на мережу; сервіс може бути тимчасово перевантажений. Якщо він недоступний або ліміт вичерпано, я автоматично відповідаю сам — за довідкою (офлайн).", "Free cloud AI with no signup and no key (openai-fast model). Service limit: 1 reply per 45 seconds per network; the service may be temporarily overloaded. If it is unavailable or rate-limited, I automatically fall back to an offline answer from the help docs.");
+		case "MotorStart": return Pick("Запустить мотор", "Запустити мотор", "Start motor");
+		case "MotorStop": return Pick("Остановить мотор", "Зупинити мотор", "Stop motor");
+		case "MotorMove": return Pick("Повернуть мотор", "Повернути мотор", "Move motor");
+		case "MotorSteer": return Pick("Движение с поворотом", "Рух із поворотом", "Move with steering");
+		case "LcdClear": return Pick("Очистить экран", "Очистити екран", "Clear screen");
+		case "LcdWrite": return Pick("Текст на экран", "Текст на екран", "Write text to screen");
+		case "SpeakerTone": return Pick("Звуковой сигнал", "Звуковий сигнал", "Play tone");
+		case "LedColor": return Pick("Цвет кнопок EV3", "Колір кнопок EV3", "EV3 button light");
+		case "Delay": return Pick("Пауза", "Пауза", "Wait / delay");
+		case "ButtonsWait": return Pick("Ждать нажатия кнопки", "Чекати натискання кнопки", "Wait for button press");
+		case "WhileStart": return Pick("Цикл While", "Цикл While", "While loop");
+		case "ForStart": return Pick("Цикл For", "Цикл For", "For loop");
+		case "IfStart": return Pick("Если", "Якщо", "If");
+		case "ElseIf": return Pick("Иначе если", "Інакше якщо", "Else if");
+		case "Else": return Pick("Иначе", "Інакше", "Else");
+		case "VarAssign": return Pick("Присвоить переменную", "Присвоїти змінну", "Set variable");
+		case "SensorRead": return Pick("Прочитать датчик", "Прочитати датчик", "Read sensor");
+		case "RawCode": return Pick("Код Bplus (вручную)", "Код Bplus (вручну)", "Raw Bplus code");
+		case "WhileEnd": return Pick("Конец While", "Кінець While", "End While");
+		case "ForEnd": return Pick("Конец For", "Кінець For", "End For");
+		case "EndIf": return Pick("Конец If", "Кінець If", "End If");
+		default: return kind;
 		}
 	}
 
-	public static string FallbackNote(string providerName, string error)
+	public static string BlockParamLabel(string key)
 	{
-		return Pick("Не удалось получить ответ от ИИ («" + providerName + "»): " + error + "\nПоказан ответ по официальной справке (офлайн).", "Не вдалося отримати відповідь від ШІ («" + providerName + "»): " + error + "\nПоказано відповідь за офіційною довідкою (офлайн).", "Could not get an AI reply (\"" + providerName + "\"): " + error + "\nShowing an offline answer from the official help instead.");
-	}
-
-	public static string StatusLine(string providerId, int hits)
-	{
-		return Pick("Провайдер: " + ProviderName(providerId) + " · найдено статей справки: " + hits, "Провайдер: " + ProviderName(providerId) + " · знайдено статей довідки: " + hits, "Provider: " + ProviderName(providerId) + " · help articles matched: " + hits);
-	}
-
-	public static string BuildSystemPrompt(string lang, string context, string code)
-	{
-		StringBuilder sb = new StringBuilder();
-		switch (lang)
+		switch (key)
 		{
-		case "en":
-			sb.AppendLine("You are the built-in AI assistant of the Clov3r IDE (the Bplus language for programming LEGO EV3 controllers).");
-			sb.AppendLine("Reply in the user's language, concisely and to the point. Include code examples when useful.");
-			sb.AppendLine("The primary source of facts is the provided fragments of the official Clov3r help below. If the answer is not there, say so honestly; mark general advice as your own. Do not invent methods, properties or syntax.");
-			sb.AppendLine("Format the answer as plain text (no Markdown tables); keep code formatting with indentation.");
-			break;
-		case "ua":
-			sb.AppendLine("Ти — вбудований ШІ-помічник середовища розробки Clov3r (мова Bplus для програмування контролерів LEGO EV3).");
-			sb.AppendLine("Відповідай мовою користувача, коротко і по суті. Додавай приклади коду, коли це корисно.");
-			sb.AppendLine("Головне джерело фактів — наведені нижче фрагменти офіційної довідки Clov3r. Якщо відповіді там немає, чесно скажи про це; загальні поради позначай як власні. Не вигадуй неіснуючі методи, властивості та синтаксис.");
-			sb.AppendLine("Оформлюй відповідь простим текстом (без Markdown-таблиць); код залишай з відступами.");
-			break;
-		default:
-			sb.AppendLine("Ты — встроенный ИИ-помощник среды разработки Clov3r (язык Bplus для программирования контроллеров LEGO EV3).");
-			sb.AppendLine("Отвечай на языке пользователя (обычно по-русски), кратко и по делу. Используй примеры кода, когда это полезно.");
-			sb.AppendLine("Главный источник фактов — приведённые ниже фрагменты официальной справки Clov3r. Если ответа в справке нет, честно скажи об этом; общие советы помечай как свой совет. Не выдумывай несуществующие методы, свойства и синтаксис.");
-			sb.AppendLine("Оформляй ответ простым текстом (без Markdown-таблиц); код оставляй как есть, с отступами.");
-			break;
+		case "ports": return Pick("Порты", "Порти", "Ports");
+		case "speed": return Pick("Скорость", "Швидкість", "Speed");
+		case "degrees": return Pick("Градусы", "Градуси", "Degrees");
+		case "brake": return Pick("Тормозить", "Гальмувати", "Brake");
+		case "turn": return Pick("Поворот", "Поворот", "Turn");
+		case "x": return "X";
+		case "y": return "Y";
+		case "frequency": return Pick("Частота, Гц", "Частота, Гц", "Frequency, Hz");
+		case "duration": return Pick("Длительность, мс", "Тривалість, мс", "Duration, ms");
+		case "wait": return Pick("Ждать окончания", "Чекати завершення", "Wait until done");
+		case "color": return Pick("Цвет", "Колір", "Color");
+		case "effect": return Pick("Эффект", "Ефект", "Effect");
+		case "ms": return Pick("Задержка, мс", "Затримка, мс", "Delay, ms");
+		case "condition": return Pick("Условие", "Умова", "Condition");
+		case "variable": return Pick("Переменная", "Змінна", "Variable");
+		case "from": return Pick("От", "Від", "From");
+		case "to": return Pick("До", "До", "To");
+		case "code": return Pick("Код", "Код", "Code");
+		case "text": return Pick("Текст", "Текст", "Text");
+		case "volume": return Pick("Громкость", "Гучність", "Volume");
+		case "name": return Pick("Имя", "Ім'я", "Name");
+		case "value": return Pick("Значение", "Значення", "Value");
+		case "port": return Pick("Порт", "Порт", "Port");
+		default: return key;
 		}
-		sb.AppendLine();
-		sb.AppendLine(lang == "en" ? "Clov3r help fragments:" : ((lang == "ua") ? "Фрагменти довідки Clov3r:" : "Фрагменты справки Clov3r:"));
-		sb.AppendLine(string.IsNullOrWhiteSpace(context) ? (lang == "en" ? "(nothing relevant found for this question)" : "(по запросу ничего не найдено)") : context);
-		if (!string.IsNullOrWhiteSpace(code))
-		{
-			sb.AppendLine();
-			sb.AppendLine(lang == "en" ? "Current code in the user's editor (for context):" : ((lang == "ua") ? "Поточний код у редакторі користувача (для контексту):" : "Текущий код в редакторе пользователя (для контекста):"));
-			sb.AppendLine("```");
-			sb.AppendLine(code);
-			sb.AppendLine("```");
-		}
-		return sb.ToString();
 	}
+
+	public static string BlockParamTip(string key)
+	{
+		switch (key)
+		{
+		case "ports": return Pick("Порты моторов: A, B, C, D или пара AB, BC, CD, AC…", "Порти моторів: A, B, C, D або пара AB, BC, CD, AC…", "Motor ports: A, B, C, D or a pair AB, BC, CD, AC…");
+		case "speed": return Pick("От -100 (назад) до 100 (вперёд)", "Від -100 (назад) до 100 (вперед)", "From -100 (reverse) to 100 (forward)");
+		case "brake": return Pick("Тормозить после остановки", "Гальмувати після зупинки", "Brake after stopping");
+		case "turn": return Pick("Поворот от -100 (влево) до 100 (вправо)", "Поворот від -100 (ліворуч) до 100 (праворуч)", "Turn from -100 (left) to 100 (right)");
+		case "color": return "OFF, GREEN, RED, ORANGE";
+		case "effect": return "NORMAL, FLASH, PULSE";
+		case "condition": return Pick("Условие Bplus, например: Sensor.ReadPercent(1) > 50", "Умова Bplus, наприклад: Sensor.ReadPercent(1) > 50", "Bplus condition, for example: Sensor.ReadPercent(1) > 50");
+		case "text": return Pick("Текст или число; кавычки заменяются автоматически", "Текст або число; лапки замінюються автоматично", "Text or number; quotes are replaced automatically");
+		case "code": return Pick("Строки кода Bplus как есть (можно несколько строк)", "Рядки коду Bplus як є (можна кілька рядків)", "Raw Bplus code lines (multiline allowed)");
+		case "volume": return Pick("Громкость от 0 до 100", "Гучність від 0 до 100", "Volume from 0 to 100");
+		case "name": return Pick("Имя переменной", "Ім'я змінної", "Variable name");
+		case "value": return Pick("Значение или выражение Bplus", "Значення або вираз Bplus", "Bplus value or expression");
+		case "port": return Pick("Номер порта датчика: 1–4", "Номер порту датчика: 1–4", "Sensor port number: 1–4");
+		default: return null;
+		}
+	}
+
+	public static string BlockMoveUp => Pick("Выше", "Вище", "Move up");
+
+	public static string BlockMoveDown => Pick("Ниже", "Нижче", "Move down");
+
+	public static string BlockDelete => Pick("Удалить", "Видалити", "Delete");
+
+	public static string BlockSelectTip => Pick("Выберите блок, чтобы новые блоки вставлялись после него", "Виберіть блок, щоб нові блоки вставлялися після нього", "Select a block so new blocks are inserted after it");
 }
 
-internal static class AnswerComposer
-{
-	private static readonly Regex GreetingRe = new Regex("^\\s*(привет|приветик|здравствуй|здравствуйте|добрый\\s+(день|вечер)|доброе\\s+утро|хай|салют|hello|hi|hey|привіт|вітаю|добридень|добрий\\s+день)(\\s+(clov3r|кловер|клевер|друг|дружище))?\\s*[!.,)]*\\s*$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
-
-	private static readonly Regex ThanksRe = new Regex("^\\s*(спасибо|благодарю|спс|thanks|thank\\s+you|thx|дякую|дяки)\\s*[!.,)]*\\s*$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
-
-	private static readonly Regex CapabilityRe = new Regex("(что\\s+ты\\s+умеешь|кто\\s+ты|что\\s+можешь|твои\\s+возможности|как\\s+тобой\\s+пользоваться|как\\s+пользоваться\\s+тобой|how\\s+to\\s+use\\s+you|what\\s+can\\s+you\\s+do|who\\s+are\\s+you|що\\s+ти\\s+вмієш|хто\\s+ти|що\\s+можеш)", RegexOptions.IgnoreCase | RegexOptions.Compiled);
-
-	public static bool TrySmallTalk(string query, out string answer)
-	{
-		string q = (query ?? "").Trim();
-		if (GreetingRe.IsMatch(q))
-		{
-			answer = AiText.Pick("Привет! Я бесплатный ИИ-помощник по Clov3r. Спросите меня о любой команде или объекте языка (например, «как вывести текст на LCD» или «как управлять моторами») — я найду ответ в официальной справке и покажу пример.", "Привіт! Я безкоштовний ШІ-помічник з Clov3r. Запитайте мене про будь-яку команду або об'єкт мови (наприклад, «як вивести текст на LCD» або «як керувати моторами») — я знайду відповідь в офіційній довідці та покажу приклад.", "Hi! I am a free AI assistant for Clov3r. Ask me about any command or language object (for example, \"how to print text on the LCD\" or \"how to control motors\") — I will find the answer in the official help and show an example.");
-			return true;
-		}
-		if (ThanksRe.IsMatch(q))
-		{
-			answer = AiText.Pick("Пожалуйста! Если появятся ещё вопросы по Clov3r — спрашивайте.", "Будь ласка! Якщо виникнуть ще запитання щодо Clov3r — питайте.", "You are welcome! Feel free to ask if you have more questions about Clov3r.");
-			return true;
-		}
-		if (CapabilityRe.IsMatch(q))
-		{
-			answer = AiText.Pick(
-				"Я — бесплатный ИИ-помощник Clov3r. Я изучил официальную справку программы и умею:\n" +
-				"• объяснять, как работают команды и объекты Bplus (LCD, Motor, Sensor, EV3, Byte, Math, Text и другие);\n" +
-				"• показывать параметры, возвращаемые значения и примеры кода;\n" +
-				"• подсказывать, какой раздел справки нужен для вашей задачи;\n" +
-				"• учитывать код, открытый в редакторе (галочка «Учитывать код из редактора»).\n\n" +
-				"Пишите вопрос обычными словами, например: «как вывести текст на экран», «как ехать вперёд 2 секунды», «как сделать цикл For».\n" +
-				"По умолчанию я работаю офлайн по справке; в настройках можно включить бесплатный Pollinations, локальную Ollama, Google Gemini или свой API-ключ.",
-				"Я — безкоштовний ШІ-помічник Clov3r. Я вивчив офіційну довідку програми і вмію:\n" +
-				"• пояснювати, як працюють команди та об'єкти Bplus (LCD, Motor, Sensor, EV3, Byte, Math, Text та інші);\n" +
-				"• показувати параметри, значення, що повертаються, та приклади коду;\n" +
-				"• підказувати, який розділ довідки потрібен для вашого завдання;\n" +
-				"• враховувати код, відкритий у редакторі (прапорець «Враховувати код із редактора»).\n\n" +
-				"Пишіть запитання звичайними словами, наприклад: «як вивести текст на екран», «як їхати вперед 2 секунди».\n" +
-				"За замовчуванням я працюю офлайн за довідкою; у налаштуваннях можна увімкнути безкоштовний Pollinations, локальну Ollama, Google Gemini або власний API-ключ.",
-				"I am the free Clov3r AI assistant. I have studied the official Clov3r help and I can:\n" +
-				"• explain how Bplus commands and objects work (LCD, Motor, Sensor, EV3, Byte, Math, Text and more);\n" +
-				"• show parameters, return values and code examples;\n" +
-				"• point you to the right help section for your task;\n" +
-				"• take the code opened in the editor into account (\"Include editor code\" checkbox).\n\n" +
-				"Ask in plain words, for example: \"how to print text on the LCD\", \"how to drive forward for 2 seconds\", \"how to write a For loop\".\n" +
-				"By default I work offline from the help docs; in Settings you can enable free Pollinations, local Ollama, Google Gemini or your own API key.");
-			return true;
-		}
-		answer = "";
-		return false;
-	}
-
-	public static string ComposeOffline(string query, List<HelpHit> hits, HelpKnowledgeBase kb)
-	{
-		if (TrySmallTalk(query, out string small))
-		{
-			return small;
-		}
-		if (hits == null || hits.Count == 0)
-		{
-			StringBuilder none = new StringBuilder();
-			none.Append(AiText.Pick("В официальной справке Clov3r не нашлось подходящего раздела по вашему запросу.", "В офіційній довідці Clov3r не знайдено відповідного розділу за вашим запитом.", "No matching section was found in the official Clov3r help for your query."));
-			none.Append(AiText.Pick(" Попробуйте переформулировать вопрос или назвать конкретную команду (например, LCD.Write, MotorA.Start, Sensor.ReadPercent).", " Спробуйте переформулювати запитання або назвати конкретну команду (наприклад, LCD.Write, MotorA.Start, Sensor.ReadPercent).", " Try rephrasing the question or naming a specific command (for example, LCD.Write, MotorA.Start, Sensor.ReadPercent)."));
-			if (kb != null)
-			{
-				List<string> topics = kb.GetTopicNames();
-				if (topics.Count > 0)
-				{
-					none.Append("\n\n");
-					none.Append(AiText.Pick("Доступные разделы справки: ", "Доступні розділи довідки: ", "Available help topics: "));
-					none.Append(string.Join(", ", topics.Take(18)));
-					if (topics.Count > 18)
-					{
-						none.Append("...");
-					}
-				}
-			}
-			return none.ToString();
-		}
-		StringBuilder sb = new StringBuilder();
-		HelpEntry main = hits[0].Entry;
-		sb.Append(main.Title);
-		if (main.Kind == "T")
-		{
-			sb.Append(AiText.Pick(" — объект/модуль", " — об'єкт/модуль", " — object/module"));
-		}
-		else if (main.Kind == "K")
-		{
-			sb.Append(AiText.Pick(" — ключевое слово", " — ключове слово", " — keyword"));
-		}
-		sb.AppendLine();
-		if (main.Summary.Length > 0)
-		{
-			sb.AppendLine();
-			sb.AppendLine(Trim(main.Summary, 1400));
-		}
-		if (main.Params.Count > 0)
-		{
-			sb.AppendLine();
-			sb.AppendLine(AiText.ParamsLabel);
-			foreach (HelpParam p in main.Params)
-			{
-				string text = Trim(p.Text, 600);
-				if (text.Length > 0)
-				{
-					sb.AppendLine("  • " + p.Name + " — " + text);
-				}
-				else
-				{
-					sb.AppendLine("  • " + p.Name);
-				}
-			}
-		}
-		if (main.Returns.Length > 0)
-		{
-			sb.AppendLine();
-			sb.AppendLine(AiText.ReturnsLabel + " " + Trim(main.Returns, 500));
-		}
-		if (main.ExampleCode.Length > 0 || main.ExampleText.Length > 0)
-		{
-			sb.AppendLine();
-			sb.AppendLine(AiText.ExampleLabel);
-			if (main.ExampleText.Length > 0)
-			{
-				sb.AppendLine(Trim(main.ExampleText, 500));
-			}
-			if (main.ExampleCode.Length > 0)
-			{
-				sb.AppendLine("```");
-				sb.AppendLine(Trim(main.ExampleCode, 1200));
-				sb.AppendLine("```");
-			}
-		}
-		if (main.Extra.Length > 0)
-		{
-			sb.AppendLine();
-			sb.AppendLine(Trim(main.Extra, 1800));
-		}
-		List<HelpEntry> related = new List<HelpEntry>();
-		foreach (HelpHit h in hits.Skip(1))
-		{
-			HelpEntry e = h.Entry;
-			if (e.Kind == "T" && hits.Count > 2)
-			{
-				continue;
-			}
-			if (string.Equals(e.Title, main.Title, StringComparison.OrdinalIgnoreCase))
-			{
-				continue;
-			}
-			bool dup = false;
-			foreach (HelpEntry r in related)
-			{
-				if (string.Equals(r.Title, e.Title, StringComparison.OrdinalIgnoreCase))
-				{
-					dup = true;
-					break;
-				}
-			}
-			if (!dup)
-			{
-				related.Add(e);
-			}
-			if (related.Count >= 3)
-			{
-				break;
-			}
-		}
-		if (related.Count > 0)
-		{
-			sb.AppendLine();
-			sb.AppendLine(AiText.SimilarLabel);
-			foreach (HelpEntry r in related)
-			{
-				string sum = Trim(r.Summary, 150);
-				sb.AppendLine("  • " + r.Title + (sum.Length > 0 ? " — " + sum : ""));
-			}
-		}
-		return sb.ToString().TrimEnd();
-	}
-
-	private static string Trim(string s, int max)
-	{
-		if (string.IsNullOrEmpty(s))
-		{
-			return "";
-		}
-		string t = s.Trim();
-		if (t.Length <= max)
-		{
-			return t;
-		}
-		return t.Substring(0, max).TrimEnd() + "...";
-	}
-}

@@ -16,7 +16,6 @@ public partial class TextEditorMenu : UserControl, IComponentConnector
 	{
 		InitializeComponent();
 		gotoLineText.Text = AiText.GotoLineMenu;
-		askAiText.Text = AiText.AskAboutMenu;
 	}
 
 }

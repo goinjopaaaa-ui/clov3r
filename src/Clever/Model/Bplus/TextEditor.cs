@@ -225,10 +225,6 @@ public class TextEditor : IDisposable
 		HotKeyManager.AddHotKey(textArea, GotoLineDialog, Keys.G, ctrl: true);
 		HotKeyManager.AddHotKey(textArea, FoldAll, Keys.G, ctrl: true, shift: true);
 		HotKeyManager.AddHotKey(textArea, FoldFunc, Keys.D, ctrl: true);
-		HotKeyManager.AddHotKey(textArea, delegate
-		{
-			@object.AskAiAboutSelection();
-		}, Keys.I, ctrl: true);
 		HotKeyManager.AddHotKey(textArea, @object.FileNew, Keys.N, ctrl: true);
 		HotKeyManager.AddHotKey(textArea, @object.FileOpen, Keys.O, ctrl: true);
 		HotKeyManager.AddHotKey(textArea, @object.FileSave, Keys.S, ctrl: true);

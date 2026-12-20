@@ -78,6 +78,7 @@ public partial class App : Application
 			mainWindow.Show();
 			mainWindow.UpdateGridSize();
 			AutoSaveService.Start();
+			UpdateChecker.CheckOnStartup(mainWindow);
 			if (e.Args.Length != 0)
 			{
 				MainWindowVM.FileNew(e.Args[0], start: false);
