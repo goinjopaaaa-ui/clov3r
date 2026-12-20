@@ -73,7 +73,7 @@
     </ResourceDictionary>
   </FrameworkElement.Resources>
   <Grid Background="{DynamicResource buttons_panel_bgd}">
-    <TabControl Name="tabs" BorderBrush="{DynamicResource tce_bgb}" BorderThickness="1" Background="{DynamicResource tce_bgb}" SelectionChanged="Tabs_SelectionChanged">
+    <TabControl Name="tabs" BorderBrush="{DynamicResource tce_bgb}" BorderThickness="1" Background="{DynamicResource tce_bgb}" SelectionChanged="Tabs_SelectionChanged" PreviewMouseLeftButtonUp="Tabs_PreviewMouseLeftButtonUp">
       <TabItem Name="home" Style="{StaticResource RoundedTabItemBut}" Margin="-6,0,-2,0" Height="26" Width="70" FontFamily="Calibri" FontSize="14" VerticalAlignment="Bottom">
         <HeaderedContentControl.Header>
           <TextBlock FontFamily="Calibri" FontSize="14" VerticalAlignment="Bottom" Text="{Binding Path=GetLocalization[Home]}" PreviewMouseRightButtonUp="Home_PreviewMouseRightButtonUp" />

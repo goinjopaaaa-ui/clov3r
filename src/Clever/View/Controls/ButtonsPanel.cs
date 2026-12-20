@@ -121,19 +121,73 @@ public partial class ButtonsPanel : UserControl, IComponentConnector
 		}
 	}
 
-	private void Tabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
+	private DispatcherTimer _settingsOpenTimer;
+
+	// Opens the settings panel shortly after the click on the tab has fully finished (mouse up).
+	// Opening it synchronously inside SelectionChanged (mouse down) made the StaysOpen=False popup
+	// close immediately on the following mouse up, so a real mouse click never showed the panel.
+	private void ScheduleSettingsPanel()
 	{
-		if (e.OriginalSource == tabs && tabs.SelectedItem == settings && settingsButton != null)
+		if (settingsButton == null)
 		{
-			// Defer until the mouse click on the tab is fully processed; otherwise a StaysOpen=False popup closes immediately.
-			base.Dispatcher.BeginInvoke(new Action(delegate
+			return;
+		}
+		if (_settingsOpenTimer == null)
+		{
+			_settingsOpenTimer = new DispatcherTimer
 			{
+				Interval = TimeSpan.FromMilliseconds(140)
+			};
+			_settingsOpenTimer.Tick += delegate
+			{
+				_settingsOpenTimer.Stop();
 				if (tabs.SelectedItem == settings && settingsButton != null)
 				{
 					settingsButton.OpenPanel();
 				}
-			}), DispatcherPriority.Background);
+			};
 		}
+		_settingsOpenTimer.Stop();
+		_settingsOpenTimer.Start();
+	}
+
+	private void Tabs_SelectionChanged(object sender, SelectionChangedEventArgs e)
+	{
+		if (e.OriginalSource != tabs || settingsButton == null)
+		{
+			return;
+		}
+		if (tabs.SelectedItem == settings)
+		{
+			ScheduleSettingsPanel();
+		}
+		else
+		{
+			if (_settingsOpenTimer != null)
+			{
+				_settingsOpenTimer.Stop();
+			}
+			settingsButton.ClosePanel();
+		}
+	}
+
+	private void Tabs_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+	{
+		if (settingsButton == null || tabs.SelectedItem != settings)
+		{
+			return;
+		}
+		if (!settings.IsMouseOver)
+		{
+			return;
+		}
+		// Click on the already selected "Settings" tab: reopen the panel, unless this very click
+		// has just closed it (then it works as a toggle).
+		if (settingsButton.WasPanelJustClosed(500))
+		{
+			return;
+		}
+		ScheduleSettingsPanel();
 	}
 
 	private void File_PreviewMouseRightButtonUp(object sender, MouseButtonEventArgs e)

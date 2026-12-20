@@ -563,8 +563,16 @@ public partial class SettingsButton : UserControl
 		window.ShowDialog();
 	}
 
+	private int _panelClosedTick;
+
+	public bool WasPanelJustClosed(int milliseconds)
+	{
+		return _panelClosedTick != 0 && unchecked(Environment.TickCount - _panelClosedTick) < milliseconds;
+	}
+
 	private void Popup_Closed(object sender, EventArgs e)
 	{
+		_panelClosedTick = Environment.TickCount;
 	}
 
 	private void EditorColorsButton_Click(object sender, RoutedEventArgs e)
